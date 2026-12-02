@@ -11,6 +11,9 @@ export const app = {
   route: 'today',
   editorEntryId: null,
   theme: localStorage.getItem('mood-diary-theme') || 'system',
+  uiTheme: ['classic', 'river', 'archive'].includes(localStorage.getItem('mood-diary-ui-theme'))
+    ? localStorage.getItem('mood-diary-ui-theme')
+    : 'river',
   photoUrls: new Map(),
   sessionStart: Date.now(),
   hiddenAt: 0,
@@ -68,6 +71,7 @@ export async function createVault(pin) {
   app.state = state;
   app.locked = false;
   applyTheme(state.settings.theme);
+  applyUiTheme(state.settings.uiTheme);
   db.requestPersistence();
   return recovery.text;
 }
@@ -112,6 +116,7 @@ async function finishUnlock(kek, raw, pin) {
   app.locked = false;
   app.sessionStart = Date.now();
   applyTheme(state.settings.theme);
+  applyUiTheme(state.settings.uiTheme);
   db.requestPersistence();
   emit();
 }
@@ -148,6 +153,7 @@ export function persist() {
 export function updateSettings(patch) {
   Object.assign(app.state.settings, patch);
   if (patch.theme) applyTheme(patch.theme);
+  if (patch.uiTheme) applyUiTheme(patch.uiTheme);
   persist();
 }
 
@@ -160,6 +166,53 @@ export function applyTheme(theme) {
   } else {
     root.setAttribute('data-theme', app.theme);
   }
+  updateThemeColor();
+}
+
+export function applyUiTheme(uiTheme) {
+  const next = ['classic', 'river', 'archive'].includes(uiTheme)
+    ? uiTheme
+    : (app.uiTheme || 'river');
+  app.uiTheme = next;
+  localStorage.setItem('mood-diary-ui-theme', next);
+  const root = document.documentElement;
+  if (next === 'classic') {
+    root.removeAttribute('data-ui-theme');
+  } else {
+    root.setAttribute('data-ui-theme', next);
+  }
+  updateThemeColor();
+}
+
+function updateThemeColor() {
+  const prefersDark = window.matchMedia
+    && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = app.uiTheme === 'river'
+    || (app.uiTheme !== 'archive' && (app.theme === 'dark' || (app.theme === 'system' && prefersDark)));
+  let color = '#f5f5f7';
+  if (app.uiTheme === 'river') {
+    color = '#08191A';
+  } else if (app.uiTheme === 'archive') {
+    color = '#EDE8DC';
+  } else if (isDark) {
+    color = '#0d0d10';
+  }
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    meta.setAttribute('content', color);
+  });
+  const statusBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+  if (statusBar) {
+    statusBar.setAttribute('content', isDark ? 'black-translucent' : 'default');
+  }
+}
+
+if (typeof window !== 'undefined' && window.matchMedia) {
+  const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const handleSchemeChange = () => {
+    if (app.uiTheme === 'classic' && app.theme === 'system') updateThemeColor();
+  };
+  if (scheme.addEventListener) scheme.addEventListener('change', handleSchemeChange);
+  else if (scheme.addListener) scheme.addListener(handleSchemeChange);
 }
 
 export async function savePhoto(file) {

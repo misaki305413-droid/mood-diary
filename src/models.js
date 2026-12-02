@@ -59,6 +59,7 @@ export function createInitialState() {
     settings: {
       autoLockMinutes: 5,
       theme: 'system',
+      uiTheme: 'river',
       weekStart: 1,
       lastBackupAt: null,
       lastBackupEntryCount: 0,
@@ -79,12 +80,16 @@ export function ensureState(state) {
     {
       autoLockMinutes: 5,
       theme: 'system',
+      uiTheme: 'river',
       weekStart: 1,
       lastBackupAt: null,
       lastBackupEntryCount: 0,
     },
     next.settings || {}
   );
+  if (!['classic', 'river', 'archive'].includes(next.settings.uiTheme)) {
+    next.settings.uiTheme = 'river';
+  }
   next.entries.forEach((entry) => {
     if (!Array.isArray(entry.activityIds)) entry.activityIds = [];
     if (!Array.isArray(entry.photoIds)) entry.photoIds = [];

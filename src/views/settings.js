@@ -1,6 +1,7 @@
 import {
   app,
   applyTheme,
+  applyUiTheme,
   go,
   lock,
   persist,
@@ -44,6 +45,24 @@ export function renderSettings() {
           <h1 class="page-title">偏好与数据</h1>
         </div>
       </header>
+
+      <section class="card">
+        <h2 class="card-title">界面主题</h2>
+        <div class="theme-choices">
+          ${[
+            ['classic', '经典', '跟随深浅色'],
+            ['river', '情绪河流', '流动色带 · 圆体'],
+            ['archive', '情绪档案', '纸本档案 · 圆体'],
+          ].map(([value, label, hint]) => `
+            <button class="theme-choice ${settings.uiTheme === value ? 'is-active' : ''}" type="button" data-ui-theme-value="${value}">
+              <span class="theme-swatch theme-swatch-${value}"></span>
+              <span class="theme-choice-name">${label}</span>
+              <span class="theme-choice-hint">${hint}</span>
+            </button>
+          `).join('')}
+        </div>
+        <p class="card-foot">河流与档案使用固定配色；经典主题可在下方单独选择浅色、深色或跟随系统。</p>
+      </section>
 
       <section class="card">
         <h2 class="card-title">安全</h2>
@@ -107,7 +126,7 @@ export function renderSettings() {
         <p class="card-foot">「停用」只是从选择列表隐藏，历史记录里仍保留标签；「彻底删除」会把所有记录里的这个标签一起移除。</p>
       </section>
 
-      <section class="card">
+      <section class="card appearance-card">
         <h2 class="card-title">外观</h2>
         <div class="segmented">
           ${[['system', '跟随系统'], ['light', '浅色'], ['dark', '深色']].map(([value, label]) => `
@@ -336,6 +355,16 @@ export function renderSettings() {
       });
       manageList.appendChild(row);
     });
+
+  page.querySelectorAll('[data-ui-theme-value]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const uiTheme = button.dataset.uiThemeValue;
+      updateSettings({ uiTheme });
+      applyUiTheme(uiTheme);
+      toast('已切换主题');
+      go('settings');
+    });
+  });
 
   page.querySelectorAll('[data-theme-value]').forEach((button) => {
     button.addEventListener('click', () => {

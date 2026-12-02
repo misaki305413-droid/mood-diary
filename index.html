@@ -7,14 +7,45 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="心情日记">
-  <meta name="theme-color" content="#0e0e11" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f7f7f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08191A">
   <meta name="format-detection" content="telephone=no">
+  <script>
+    (function () {
+      try {
+        var ui = localStorage.getItem('mood-diary-ui-theme') || 'river';
+        if (ui !== 'classic' && ui !== 'river' && ui !== 'archive') ui = 'river';
+        var theme = localStorage.getItem('mood-diary-theme') || 'system';
+        var prefersDark = window.matchMedia
+          && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var dark = theme === 'dark' || (theme === 'system' && prefersDark);
+        if (ui === 'river' || ui === 'archive') {
+          document.documentElement.dataset.uiTheme = ui;
+        }
+        var color = ui === 'river' ? '#08191A' : ui === 'archive' ? '#EDE8DC' : (dark ? '#0d0d10' : '#f5f5f7');
+        var statusIsDark = ui === 'river' || (ui !== 'archive' && dark);
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (meta) {
+          meta.setAttribute('content', color);
+        });
+        var statusBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+        if (statusBar) {
+          statusBar.setAttribute('content', statusIsDark ? 'black-translucent' : 'default');
+        }
+      } catch (error) {}
+    })();
+  </script>
   <title>心情日记</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="icon" type="image/png" href="./icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap" media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap">
+  </noscript>
   <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/themes.css">
 </head>
 <body>
   <div id="app"></div>

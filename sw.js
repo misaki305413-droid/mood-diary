@@ -1,10 +1,12 @@
-const CACHE_NAME = 'mood-diary-v18';
+const CACHE_NAME = 'mood-diary-v19';
+const FONT_CACHE = 'mood-diary-fonts-v1';
 
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
   './styles/base.css',
+  './styles/themes.css',
   './src/app.js',
   './src/store.js',
   './src/db.js',
@@ -57,6 +59,22 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    event.respondWith(
+      caches.open(FONT_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        if (cached) return cached;
+        const response = await fetch(request);
+        if (response && (response.ok || response.type === 'opaque')) {
+          cache.put(request, response.clone());
+        }
+        return response;
+      }).catch(() => new Response('', { status: 504 }))
+    );
+    return;
+  }
+
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(

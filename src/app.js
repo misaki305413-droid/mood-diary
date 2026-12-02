@@ -1,4 +1,4 @@
-import { app, applyTheme, go, lock, onChange, persist } from './store.js';
+import { app, applyTheme, applyUiTheme, go, lock, onChange, persist } from './store.js';
 import { buildDemoEntries } from './demo.js';
 import { el } from './ui.js';
 import { detachLock, renderLock } from './views/lock.js';
@@ -80,7 +80,8 @@ function render() {
 
 function buildTabBar() {
   const nav = el('<nav class="tabbar"></nav>');
-  TABS.forEach((tab) => {
+  TABS.forEach((tab, index) => {
+    if (index === 2) nav.appendChild(buildRecordButton());
     const button = el(`
       <button class="tab ${app.route === tab.id ? 'is-active' : ''}" type="button" data-tab="${tab.id}">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
@@ -98,6 +99,15 @@ function buildTabBar() {
     nav.appendChild(button);
   });
   return nav;
+}
+
+function buildRecordButton() {
+  const button = el('<button class="tab-record" type="button" aria-label="记录心情">＋</button>');
+  button.addEventListener('click', () => {
+    app.editorDate = null;
+    go('editor', { editorEntryId: null });
+  });
+  return button;
 }
 
 function setupAutoLock() {
@@ -148,6 +158,7 @@ function registerServiceWorker() {
 
 function boot() {
   applyTheme(app.theme);
+  applyUiTheme(app.uiTheme);
 
   /** 打开 ?demo=N 时，解锁后自动写入 N 天演示数据 */
   let pendingDemo = Number(new URLSearchParams(location.search).get('demo')) || 0;

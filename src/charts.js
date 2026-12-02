@@ -139,7 +139,7 @@ function paintTrend(canvas, points) {
   }
 
   context.fillStyle = line;
-  context.font = '11px -apple-system, system-ui, sans-serif';
+  context.font = `11px ${cssVar('--chart-font', '-apple-system, system-ui, sans-serif')}`;
   context.textBaseline = 'top';
   const step = Math.max(1, Math.ceil(points.length / 6));
   points.forEach((point, index) => {
@@ -199,7 +199,7 @@ function paintBars(canvas, items, maxValue) {
   const trackColor = cssVar('--surface-sunken', 'rgba(0,0,0,0.06)');
   const accent = cssVar('--accent', '#5b7cfa');
 
-  context.font = '12px -apple-system, system-ui, sans-serif';
+  context.font = `12px ${cssVar('--chart-font', '-apple-system, system-ui, sans-serif')}`;
   context.textBaseline = 'middle';
 
   items.forEach((item, index) => {

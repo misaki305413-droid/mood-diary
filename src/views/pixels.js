@@ -28,7 +28,7 @@ export function renderPixels() {
           <button class="icon-btn" type="button" data-role="next" aria-label="下一年">›</button>
         </div>
         <div class="pixels-grid"></div>
-        <p class="card-foot">圆点是那天各心情占比的饼图，从 12 点方向顺时针，心情越差越靠前。</p>
+        <p class="card-foot">圆点是那天各心情占比的饼图，从 12 点方向顺时针，心情越差越靠前。手机端可左右滑动查看完整一年。</p>
         <div class="pixel-legend"></div>
       </div>
       <div class="card pixel-summary"></div>
