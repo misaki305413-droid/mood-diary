@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>胶片手帐 · Film Roll</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Kiwi+Maru:wght@300;400;500&display=swap');
   :root{
     --bg:#14110E; --paper:#E8E2D6; --muted:rgba(232,226,214,.5); --line:rgba(232,226,214,.12);
     --orange:#E2542B; --mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace;
-    --round:"Yuanti SC","YouYuan","M PLUS Rounded 1c","PingFang SC",sans-serif;
+    --round:"Kiwi Maru","Yuanti SC","Songti SC",serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%}
@@ -30,11 +30,11 @@
   .top{display:flex;align-items:flex-start;justify-content:space-between;margin:0 6px 24px}
   .roll{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--muted);line-height:1.9}
   .roll b{display:block;color:var(--paper);font-weight:500;letter-spacing:.18em}
-  .date{font-family:var(--round);font-weight:800;font-size:50px;line-height:.9;letter-spacing:-.01em}
+  .date{font-family:var(--round);font-weight:500;font-size:50px;line-height:.9;letter-spacing:-.01em}
   .stamp{display:inline-block;margin-top:8px;padding:3px 7px;border:1.5px solid var(--orange);color:var(--orange);
     font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;transform:rotate(-3deg);border-radius:2px}
   .streak{text-align:right;font-size:9.5px;letter-spacing:.16em;color:var(--muted);line-height:1.9}
-  .streak em{display:block;font-family:var(--round);font-weight:800;font-style:normal;
+  .streak em{display:block;font-family:var(--round);font-weight:500;font-style:normal;
     font-size:32px;color:var(--paper);letter-spacing:.01em;line-height:1}
 
   .roll-wrap{position:relative;padding:0 0 8px}
@@ -64,7 +64,7 @@
   .ring text{font-family:var(--mono);font-size:7px;letter-spacing:.1em;fill:rgba(232,226,214,.9)}
 
   .annotation{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}
-  .mood{font-family:var(--round);font-weight:800;font-size:20px;letter-spacing:.02em;line-height:1}
+  .mood{font-family:var(--round);font-weight:500;font-size:20px;letter-spacing:.02em;line-height:1}
   .mood small{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--muted);margin-left:4px;vertical-align:2px}
   .caption{font-size:11.5px;line-height:1.7;color:rgba(232,226,214,.78);margin:5px 0 0;letter-spacing:.01em}
   .hash{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:rgba(232,226,214,.55);margin-top:6px}
@@ -86,7 +86,7 @@
     align-items:center;justify-content:center;font-style:normal;font-size:16px}
 
   .notes{max-width:390px;font-size:12.5px;line-height:1.8;color:#9C9488;padding:4px 4px 24px}
-  .notes h2{font-family:var(--round);font-weight:800;font-size:18px;letter-spacing:.01em;color:var(--paper);margin:0 0 6px}
+  .notes h2{font-family:var(--round);font-weight:500;font-size:18px;letter-spacing:.01em;color:var(--paper);margin:0 0 6px}
   .notes ul{margin:0;padding-left:18px}
   .fade{animation:dev .6s ease both}
   @keyframes dev{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

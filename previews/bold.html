@@ -36,6 +36,8 @@
   .open{flex:none;font-size:11px;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:9px;
     border:1px solid var(--line);background:rgba(255,255,255,.04)}
   .open:hover{border-color:var(--accent);color:var(--accent)}
+  .pick{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:999px;background:rgba(232,177,90,.16);
+    color:var(--accent);font-size:10px;font-weight:400;vertical-align:2px;letter-spacing:.04em}
   .foot{max-width:800px;margin:28px auto 0;font-size:12.5px;line-height:1.8;color:var(--muted);text-align:center}
   .foot b{color:var(--ink)}
   @media (max-width:720px){
@@ -55,15 +57,15 @@
   <header>
     <p class="eyebrow">ROUND TWO · BOLD DIRECTIONS</p>
     <h1>四个更彻底的方向</h1>
-    <p>这次不改皮肤，改结构：去掉卡片骨架、把情绪变成流动的色带、底片、档案或天气。左右滑动逐个看。</p>
-    <span class="badge"><i></i> 纯本地静态预览 · 未部署</span>
+    <p>这次不改皮肤，改结构。河流与档案已按圆体精修，作为两套主题候选；胶片和天气保留为过程稿。左右滑动逐个看。</p>
+    <span class="badge"><i></i> 纯本地静态预览 · 已精修 2 套 · 未部署</span>
     <a class="link" href="./index.html">← 回看第一轮四套</a>
     <a class="link" href="./fonts.html">字体样张：6 款圆体 →</a>
   </header>
 
   <div class="rail">
     <section class="item">
-      <div class="tag"><h2>1 · 情绪河流</h2><span>STREAM</span></div>
+      <div class="tag"><h2>1 · 情绪河流 <span class="pick">已选主题</span></h2><span>STREAM</span></div>
       <div class="frame"><iframe src="./river.html" title="情绪河流" loading="lazy"></iframe></div>
       <div class="meta">
         <p>整屏流动色带，记录是河上的停靠点，没有卡片。</p>
@@ -81,7 +83,7 @@
     </section>
 
     <section class="item">
-      <div class="tag"><h2>3 · 情绪档案</h2><span>ARCHIVE</span></div>
+      <div class="tag"><h2>3 · 情绪档案 <span class="pick">已选主题</span></h2><span>ARCHIVE</span></div>
       <div class="frame"><iframe src="./archive.html" title="情绪档案" loading="lazy"></iframe></div>
       <div class="meta">
         <p>黑白档案志：巨型字、编号、印章与条形码，不用 emoji。</p>
@@ -100,7 +102,7 @@
   </div>
 
   <p class="foot">
-    <b>说明：</b>这四套是概念方向，用来确认“你想要多大胆”。选定其中一套后，我再按真实页面结构落成可用的版本。
+    <b>说明：</b>河流与档案已进入精修版：排版节奏、可读性、安全区和照片质感都做了调整。确认后再接入应用。
   </p>
 </body>
 </html>
