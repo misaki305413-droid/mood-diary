@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>胶片手帐 · Film Roll</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap');
+  :root{
+    --bg:#14110E; --paper:#E8E2D6; --muted:rgba(232,226,214,.5); --line:rgba(232,226,214,.12);
+    --orange:#E2542B; --mono:"IBM Plex Mono",ui-monospace,"Courier New",monospace;
+    --round:"Yuanti SC","YouYuan","M PLUS Rounded 1c","PingFang SC",sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:#080706;color:var(--paper);font-family:var(--round);
+    display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 16px}
+  .back{position:fixed;top:14px;left:14px;z-index:99;padding:7px 12px;border-radius:2px;
+    background:var(--paper);color:#14110E;font-size:11px;text-decoration:none;letter-spacing:.04em}
+  .phone{position:relative;width:100%;max-width:390px;height:min(844px,calc(100dvh - 56px));
+    background:var(--bg);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(232,226,214,.08)}
+  .phone::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.5;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E")}
+  .phone::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 30%,transparent 45%,rgba(0,0,0,.55) 100%)}
+  .screen{position:relative;z-index:1;flex:1;overflow-y:auto;padding:34px 16px 90px;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+
+  .top{display:flex;align-items:flex-start;justify-content:space-between;margin:0 6px 24px}
+  .roll{font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;color:var(--muted);line-height:1.9}
+  .roll b{display:block;color:var(--paper);font-weight:500;letter-spacing:.18em}
+  .date{font-family:var(--round);font-weight:800;font-size:50px;line-height:.9;letter-spacing:-.01em}
+  .stamp{display:inline-block;margin-top:8px;padding:3px 7px;border:1.5px solid var(--orange);color:var(--orange);
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;transform:rotate(-3deg);border-radius:2px}
+  .streak{text-align:right;font-size:9.5px;letter-spacing:.16em;color:var(--muted);line-height:1.9}
+  .streak em{display:block;font-family:var(--round);font-weight:800;font-style:normal;
+    font-size:32px;color:var(--paper);letter-spacing:.01em;line-height:1}
+
+  .roll-wrap{position:relative;padding:0 0 8px}
+  .strip{display:flex;gap:0}
+  .sprocket{flex:none;width:17px;border-radius:2px;
+    background:repeating-linear-gradient(to bottom,rgba(232,226,214,.72) 0 9px,transparent 9px 21px)}
+  .frames{flex:1;min-width:0;background:#0B0908;padding:9px 7px;display:flex;flex-direction:column;gap:9px;
+    box-shadow:inset 0 0 0 1px rgba(232,226,214,.06)}
+
+  .frame{position:relative;background:#1B1714;padding:7px 7px 9px;box-shadow:0 1px 0 rgba(255,255,255,.05) inset}
+  .shot{position:relative;height:154px;overflow:hidden;background:
+      radial-gradient(120% 90% at 22% 12%,rgba(255,224,170,.85),transparent 52%),
+      radial-gradient(80% 70% at 80% 30%,rgba(226,84,43,.5),transparent 60%),
+      linear-gradient(160deg,#4A3524,#241A15 62%,#0D0B0A)}
+  .shot.night{background:
+      radial-gradient(60% 40% at 72% 26%,rgba(255,236,180,.9),transparent 46%),
+      radial-gradient(70% 60% at 26% 74%,rgba(61,90,128,.72),transparent 60%),
+      linear-gradient(160deg,#101826,#0A0E14 70%,#070809)}
+  .shot::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(105deg,transparent 46%,rgba(255,255,255,.12) 50%,transparent 54%),
+      radial-gradient(100% 70% at 50% 100%,rgba(0,0,0,.45),transparent 60%)}
+  .shot .no{position:absolute;left:8px;top:7px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:rgba(232,226,214,.85);
+    text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .shot .t{position:absolute;right:8px;top:7px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:rgba(232,226,214,.7)}
+  .ring{position:absolute;right:8px;bottom:8px;width:62px;height:40px;overflow:visible}
+  .ring ellipse{fill:none;stroke-width:2;stroke-linecap:round;opacity:.95}
+  .ring text{font-family:var(--mono);font-size:7px;letter-spacing:.1em;fill:rgba(232,226,214,.9)}
+
+  .annotation{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:8px}
+  .mood{font-family:var(--round);font-weight:800;font-size:20px;letter-spacing:.02em;line-height:1}
+  .mood small{font-family:var(--mono);font-size:8px;letter-spacing:.12em;color:var(--muted);margin-left:4px;vertical-align:2px}
+  .caption{font-size:11.5px;line-height:1.7;color:rgba(232,226,214,.78);margin:5px 0 0;letter-spacing:.01em}
+  .hash{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:rgba(232,226,214,.55);margin-top:6px}
+
+  .sheet-mark{display:flex;align-items:center;gap:8px;margin:18px 6px 0;font-size:9px;
+    letter-spacing:.18em;color:var(--muted)}
+  .sheet-mark::before,.sheet-mark::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .dock{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:stretch;
+    background:#0A0908;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    min-height:48px;font-size:8.5px;letter-spacing:.14em;color:var(--muted)}
+  .tab svg{width:19px;height:19px}
+  .tab.active{color:var(--paper)}
+  .tab.active::after{content:"";width:14px;height:2px;background:var(--orange);margin-top:1px}
+  .rec{flex:none;width:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    color:var(--orange);font-size:8px;letter-spacing:.1em}
+  .rec i{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--orange);display:flex;
+    align-items:center;justify-content:center;font-style:normal;font-size:16px}
+
+  .notes{max-width:390px;font-size:12.5px;line-height:1.8;color:#9C9488;padding:4px 4px 24px}
+  .notes h2{font-family:var(--round);font-weight:800;font-size:18px;letter-spacing:.01em;color:var(--paper);margin:0 0 6px}
+  .notes ul{margin:0;padding-left:18px}
+  .fade{animation:dev .6s ease both}
+  @keyframes dev{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (max-width:599px){
+    body{padding:0;gap:0;background:var(--bg)}
+    .phone{height:100dvh;max-width:none;border-radius:0;box-shadow:none}
+    .notes,.back{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="back" href="./bold.html">← 返回总览</a>
+<div class="phone">
+  <div class="screen">
+    <header class="top fade">
+      <div>
+        <p class="roll"><b>ROLL 12 / MOOD DIARY</b>2026 · 私人底片</p>
+        <div class="date">12.02</div>
+        <span class="stamp">周三 · 阴转晴</span>
+      </div>
+      <div class="streak"><em>12</em>连续拍摄<br>2 帧今日</div>
+    </header>
+
+    <div class="roll-wrap fade" style="animation-delay:.08s">
+      <div class="strip">
+        <div class="sprocket"></div>
+        <div class="frames">
+          <article class="frame">
+            <div class="shot">
+              <span class="no">12A</span><span class="t">14:20</span>
+              <svg class="ring" viewBox="0 0 62 40">
+                <ellipse cx="31" cy="20" rx="27" ry="15" stroke="#E3B96B" transform="rotate(-7 31 20)"/>
+                <text x="12" y="24">L5 很好</text>
+              </svg>
+            </div>
+            <div class="annotation">
+              <span class="mood" style="color:#E3B96B">很好 <small>WELL</small></span>
+              <span class="t" style="font-size:8px;color:var(--muted)">F 2.8 · 1/125</span>
+            </div>
+            <p class="caption">午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+            <p class="hash">#看书 #天气好 #独处</p>
+          </article>
+
+          <article class="frame">
+            <div class="shot night">
+              <span class="no">12B</span><span class="t">09:05</span>
+              <svg class="ring" viewBox="0 0 62 40">
+                <ellipse cx="31" cy="20" rx="26" ry="14" stroke="#93A79F" transform="rotate(5 31 20)"/>
+                <text x="14" y="24">L3 一般</text>
+              </svg>
+            </div>
+            <div class="annotation">
+              <span class="mood" style="color:#93A79F">一般 <small>SO SO</small></span>
+              <span class="t" style="font-size:8px;color:var(--muted)">F 4 · 1/30</span>
+            </div>
+            <p class="caption">起得有点晚，咖啡没来得及喝完就出门了。算不上糟，只是有点赶。</p>
+            <p class="hash">#通勤 #没睡够</p>
+          </article>
+        </div>
+        <div class="sprocket"></div>
+      </div>
+      <p class="sheet-mark">FRAME 12A — 12B · 已加密存档</p>
+    </div>
+
+    <div class="roll-wrap fade" style="animation-delay:.2s;margin-top:20px">
+      <div class="strip">
+        <div class="sprocket"></div>
+        <div class="frames">
+          <article class="frame">
+            <div class="shot" style="height:118px;background:
+              radial-gradient(70% 60% at 30% 24%,rgba(255,228,178,.85),transparent 50%),
+              radial-gradient(60% 60% at 78% 70%,rgba(226,84,43,.55),transparent 62%),
+              linear-gradient(150deg,#3B2C1F,#1A1411 70%)">
+              <span class="no">11C</span><span class="t">昨天 22:41</span>
+              <svg class="ring" viewBox="0 0 62 40">
+                <ellipse cx="31" cy="20" rx="25" ry="14" stroke="#9DBD8A" transform="rotate(-4 31 20)"/>
+                <text x="14" y="24">L4 不错</text>
+              </svg>
+            </div>
+            <div class="annotation">
+              <span class="mood" style="color:#9DBD8A">不错 <small>GOOD</small></span>
+              <span class="t" style="font-size:8px;color:var(--muted)">F 2 · 1/60</span>
+            </div>
+            <p class="caption">和朋友吃了顿很久没吃的面，聊到路灯都亮起来。</p>
+          </article>
+        </div>
+        <div class="sprocket"></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="dock">
+    <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M8 3.5v17M16 3.5v17"/></svg>今日</button>
+    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>日历</button>
+    <button class="rec" aria-label="记录"><i>＋</i>REC</button>
+    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 18l5-7 4 3 6-9"/></svg>统计</button>
+    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>设置</button>
+  </nav>
+</div>
+
+<div class="notes">
+  <h2>2 · FILM ROLL</h2>
+  <ul>
+    <li>把记录做成 35mm 底片接触印样：两侧齿孔、帧号、日期戳与颗粒噪点。</li>
+    <li>照片是主角，心情用油性笔圈出的手绘色环标注，像在底片上直接写笔记。</li>
+    <li>深炭黑底 + 暖米色油墨 + 橙红日期戳，整体是暗房和旧胶片的质感。</li>
+    <li>底部导航像胶卷边缘的刻度，记录键用红色 REC 呼应摄影语言。</li>
+  </ul>
+</div>
+</body>
+</html>

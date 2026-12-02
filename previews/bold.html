@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>心情日记 · 第二轮方向预览</title>
+<style>
+  :root{
+    --ink:#E9E6DF; --muted:#8C9096; --line:rgba(233,230,223,.12); --accent:#E8B15A;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#191C20,#0B0D0F 70%);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    padding:44px 28px 60px;min-height:100vh}
+  header{max-width:800px;margin:0 auto 34px;text-align:center}
+  .eyebrow{font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.34em;color:var(--accent);margin:0 0 14px}
+  h1{font-size:clamp(26px,4vw,40px);letter-spacing:-.02em;margin:0 0 12px;font-weight:600}
+  header p{font-size:14px;line-height:1.8;color:var(--muted);margin:0;max-width:620px;margin-inline:auto}
+  .badge{display:inline-flex;align-items:center;gap:7px;margin-top:16px;padding:7px 14px;border-radius:999px;
+    border:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#4CBF8B;display:block}
+  .link{display:inline-block;margin-top:16px;margin-left:10px;font-size:12px;color:var(--accent);text-decoration:none}
+
+  .rail{display:flex;gap:32px;overflow-x:auto;padding:8px 4px 26px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+  .rail::-webkit-scrollbar{height:8px}
+  .rail::-webkit-scrollbar-thumb{background:rgba(233,230,223,.16);border-radius:99px}
+  .item{flex:none;scroll-snap-align:center;width:390px}
+  .tag{display:flex;align-items:baseline;justify-content:space-between;margin:0 2px 10px}
+  .tag h2{font-size:16px;margin:0;font-weight:600;letter-spacing:.01em}
+  .tag span{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:var(--muted);letter-spacing:.1em}
+  .frame{position:relative;width:390px;height:844px;border-radius:38px;overflow:hidden;background:#111;
+    box-shadow:0 34px 60px rgba(0,0,0,.55),0 0 0 1px rgba(233,230,223,.14),0 0 0 9px #1B1E22,0 0 0 10px rgba(255,255,255,.06)}
+  .frame iframe{width:390px;height:844px;border:0;display:block;background:#111}
+  .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 2px 0}
+  .meta p{font-size:12px;line-height:1.6;color:var(--muted);margin:0;max-width:290px}
+  .open{flex:none;font-size:11px;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:9px;
+    border:1px solid var(--line);background:rgba(255,255,255,.04)}
+  .open:hover{border-color:var(--accent);color:var(--accent)}
+  .foot{max-width:800px;margin:28px auto 0;font-size:12.5px;line-height:1.8;color:var(--muted);text-align:center}
+  .foot b{color:var(--ink)}
+  @media (max-width:720px){
+    body{padding:26px 14px 40px}
+    .rail{gap:22px;padding-left:2px;padding-right:2px}
+    .item{width:min(390px,calc(100vw - 34px))}
+    .frame{width:100%;height:calc(100dvh - 210px);min-height:560px;border-radius:26px;
+      box-shadow:0 18px 40px rgba(0,0,0,.5),0 0 0 1px rgba(233,230,223,.14)}
+    .frame iframe{width:100%;height:100%}
+    .meta{display:none}
+    .foot{text-align:left}
+    .link{display:block;margin-left:0}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">ROUND TWO · BOLD DIRECTIONS</p>
+    <h1>四个更彻底的方向</h1>
+    <p>这次不改皮肤，改结构：去掉卡片骨架、把情绪变成流动的色带、底片、档案或天气。左右滑动逐个看。</p>
+    <span class="badge"><i></i> 纯本地静态预览 · 未部署</span>
+    <a class="link" href="./index.html">← 回看第一轮四套</a>
+    <a class="link" href="./fonts.html">字体样张：6 款圆体 →</a>
+  </header>
+
+  <div class="rail">
+    <section class="item">
+      <div class="tag"><h2>1 · 情绪河流</h2><span>STREAM</span></div>
+      <div class="frame"><iframe src="./river.html" title="情绪河流" loading="lazy"></iframe></div>
+      <div class="meta">
+        <p>整屏流动色带，记录是河上的停靠点，没有卡片。</p>
+        <a class="open" href="./river.html" target="_blank" rel="noopener">单独打开</a>
+      </div>
+    </section>
+
+    <section class="item">
+      <div class="tag"><h2>2 · 胶片手帐</h2><span>FILM ROLL</span></div>
+      <div class="frame"><iframe src="./film.html" title="胶片手帐" loading="lazy"></iframe></div>
+      <div class="meta">
+        <p>35mm 底片、齿孔、日期戳与颗粒，照片成为主角。</p>
+        <a class="open" href="./film.html" target="_blank" rel="noopener">单独打开</a>
+      </div>
+    </section>
+
+    <section class="item">
+      <div class="tag"><h2>3 · 情绪档案</h2><span>ARCHIVE</span></div>
+      <div class="frame"><iframe src="./archive.html" title="情绪档案" loading="lazy"></iframe></div>
+      <div class="meta">
+        <p>黑白档案志：巨型字、编号、印章与条形码，不用 emoji。</p>
+        <a class="open" href="./archive.html" target="_blank" rel="noopener">单独打开</a>
+      </div>
+    </section>
+
+    <section class="item">
+      <div class="tag"><h2>4 · 天气气泡</h2><span>ATMOSPHERE</span></div>
+      <div class="frame"><iframe src="./weather.html" title="天气气泡" loading="lazy"></iframe></div>
+      <div class="meta">
+        <p>会随心情变化的天空，记录是漂浮的磨砂玻璃气泡。</p>
+        <a class="open" href="./weather.html" target="_blank" rel="noopener">单独打开</a>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot">
+    <b>说明：</b>这四套是概念方向，用来确认“你想要多大胆”。选定其中一套后，我再按真实页面结构落成可用的版本。
+  </p>
+</body>
+</html>

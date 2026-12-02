@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天气气泡 · Mood Weather</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+  :root{
+    --ink:#22303C; --ink-2:rgba(34,48,60,.62); --ink-3:rgba(34,48,60,.42);
+    --glass:rgba(255,255,255,.46); --glass-line:rgba(255,255,255,.72);
+    --peach:#F4A97F; --sun:#F7C873; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{background:#8FA3B8;color:var(--ink);
+    font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+    display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 16px}
+  .back{position:fixed;top:14px;left:14px;z-index:99;padding:7px 12px;border-radius:999px;
+    background:rgba(255,255,255,.55);color:var(--ink);font-size:12px;text-decoration:none;backdrop-filter:blur(10px)}
+  .phone{position:relative;width:100%;max-width:390px;height:min(844px,calc(100dvh - 56px));
+    border-radius:38px;overflow:hidden;display:flex;flex-direction:column;isolation:isolate;
+    background:linear-gradient(180deg,#A8C2DE 0%,#C9D3DA 26%,#EAD9C6 54%,#F6C7A4 78%,#F2B08B 100%);
+    box-shadow:0 30px 70px rgba(34,48,60,.32)}
+  .sky{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+  .sun{position:absolute;top:64px;right:-36px;width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle at 40% 40%,#FFE7B4,#F7C873 55%,rgba(247,200,115,0) 72%);
+    filter:blur(1px);animation:sun 8s ease-in-out infinite alternate}
+  @keyframes sun{from{transform:scale(1);opacity:.85}to{transform:scale(1.08);opacity:1}}
+  .blob{position:absolute;border-radius:50%;filter:blur(46px);opacity:.55;animation:drift 16s ease-in-out infinite alternate}
+  .b1{width:300px;height:220px;left:-90px;top:150px;background:#D9C7E6}
+  .b2{width:260px;height:200px;right:-80px;top:320px;background:#F7B48A;animation-delay:-6s}
+  .b3{width:240px;height:180px;left:-40px;bottom:80px;background:#9FC2D8;animation-delay:-11s}
+  @keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(22px,-18px) scale(1.1)}}
+  .veil{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 0%,transparent 50%,rgba(34,48,60,.12) 100%)}
+
+  .screen{position:relative;z-index:1;flex:1;overflow-y:auto;padding:36px 20px 92px;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+
+  .station{font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--ink-3);margin:0 0 18px}
+  h1{font-size:46px;font-weight:300;letter-spacing:.08em;margin:0;line-height:1.05}
+  .forecast{margin:10px 0 0;font-size:13px;color:var(--ink-2);letter-spacing:.04em}
+  .forecast b{font-weight:500;color:var(--ink)}
+  .forecast .dot{margin:0 7px;opacity:.5}
+
+  .bubbles{margin-top:34px;display:flex;flex-direction:column;gap:16px}
+  .bubble{position:relative;padding:16px 17px;border-radius:26px;background:var(--glass);
+    border:1px solid var(--glass-line);backdrop-filter:blur(18px) saturate(140%);
+    -webkit-backdrop-filter:blur(18px) saturate(140%);
+    box-shadow:0 14px 32px rgba(34,48,60,.12),inset 0 1px 0 rgba(255,255,255,.6);
+    animation:float 7s ease-in-out infinite}
+  .bubble::after{content:"";position:absolute;left:14px;right:40%;top:1px;height:1px;background:rgba(255,255,255,.9)}
+  .b1{width:94%;transform:rotate(-1.2deg)}
+  .b2{width:86%;margin-left:auto;transform:rotate(1.1deg);animation-delay:-2.6s}
+  .b3{width:90%;transform:rotate(-.6deg);animation-delay:-4.4s}
+  @keyframes float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+  .b-head{display:flex;align-items:center;gap:9px}
+  .glyph{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.55);font-size:14px;box-shadow:0 2px 8px rgba(34,48,60,.08)}
+  .mood{font-size:19px;font-weight:500;letter-spacing:.04em}
+  .time{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3)}
+  .note{margin:9px 0 0;font-size:13.5px;line-height:1.75;color:var(--ink-2);font-weight:300}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+  .tags span{font-size:10.5px;color:var(--ink-2);padding:4px 9px;border-radius:999px;
+    background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.55)}
+  .photo{width:100%;height:96px;margin-top:12px;border-radius:18px;overflow:hidden;position:relative;
+    background:radial-gradient(80% 100% at 30% 20%,rgba(255,240,205,.95),transparent 58%),
+      radial-gradient(70% 90% at 82% 70%,rgba(244,169,127,.75),transparent 60%),
+      linear-gradient(160deg,#BBD0E0,#E9C8A9)}
+  .photo::after{content:"";position:absolute;left:14px;bottom:12px;width:52px;height:1px;background:rgba(34,48,60,.3)}
+
+  .whisper{margin:24px 8px 6px;font-family:var(--mono);font-size:9px;letter-spacing:.2em;color:var(--ink-3);
+    text-align:center}
+
+  .dock{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;
+    display:flex;padding:8px;border-radius:24px;background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.75);backdrop-filter:blur(20px) saturate(160%);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);box-shadow:0 14px 30px rgba(34,48,60,.16)}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:48px;font-size:10px;letter-spacing:.02em;color:var(--ink-3)}
+  .tab svg{width:21px;height:21px}
+  .tab.active{color:var(--ink)}
+  .tab.active span{font-weight:500}
+  .record{width:48px;height:48px;border-radius:18px;background:var(--ink);color:#FFF6EC;font-size:25px;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(34,48,60,.28)}
+
+  .notes{max-width:390px;font-size:12.5px;line-height:1.8;color:#3F4C58;padding:4px 4px 24px}
+  .notes h2{font-size:17px;font-weight:500;margin:0 0 6px;color:var(--ink)}
+  .notes ul{margin:0;padding-left:18px}
+  .fade{animation:rise .7s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @media (max-width:599px){
+    body{padding:0;gap:0;background:#A8C2DE}
+    .phone{height:100dvh;max-width:none;border-radius:0;box-shadow:none}
+    .notes,.back{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="back" href="./bold.html">← 返回总览</a>
+<div class="phone">
+  <div class="sky">
+    <div class="sun"></div>
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <div class="veil"></div>
+  </div>
+
+  <div class="screen">
+    <header class="fade">
+      <p class="station">MOOD WEATHER · 情绪气象站</p>
+      <h1>今天</h1>
+      <p class="forecast"><b>很好 · 晴</b><span class="dot">·</span>12月2日 周三<span class="dot">·</span>适合慢慢过</p>
+    </header>
+
+    <div class="bubbles">
+      <article class="bubble b1 fade" style="animation-delay:.1s">
+        <div class="b-head"><span class="glyph">☀</span><span class="mood">很好</span><span class="time">14:20</span></div>
+        <p class="note">午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+        <div class="photo"></div>
+        <div class="tags"><span>看书</span><span>天气好</span><span>独处</span></div>
+      </article>
+
+      <article class="bubble b2 fade" style="animation-delay:.22s">
+        <div class="b-head"><span class="glyph">☁</span><span class="mood">一般</span><span class="time">09:05</span></div>
+        <p class="note">起得有点晚，咖啡没来得及喝完就出门了。算不上糟，只是有点赶。</p>
+        <div class="tags"><span>通勤</span><span>没睡够</span></div>
+      </article>
+
+      <article class="bubble b3 fade" style="animation-delay:.34s">
+        <div class="b-head"><span class="glyph">☾</span><span class="mood">不错</span><span class="time">昨天 22:41</span></div>
+        <p class="note">和朋友吃了顿很久没吃的面，聊到路灯都亮起来。</p>
+        <div class="tags"><span>见朋友</span><span>吃饭</span></div>
+      </article>
+
+      <p class="whisper fade" style="animation-delay:.44s">↑ 记录会像气泡一样，停在属于它的天气里</p>
+    </div>
+  </div>
+
+  <nav class="dock">
+    <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="10" r="4"/><path d="M12 3v1.5M12 15.5V17M5.5 10H4M20 10h-1.5M7.4 5.4l1 1M15.6 5.4l-1 1"/><path d="M8 20h8"/></svg><span>今天</span></button>
+    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>日历</span></button>
+    <button class="record" aria-label="记录">＋</button>
+    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 18l5-7 4 3 6-9"/></svg><span>统计</span></button>
+    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg><span>设置</span></button>
+  </nav>
+</div>
+
+<div class="notes">
+  <h2>4 · 天气气泡</h2>
+  <ul>
+    <li>用「情绪天气」做隐喻：背景是一片会随今日心情变化的天空，太阳、云层与光斑缓慢移动。</li>
+    <li>记录变成漂浮的磨砂玻璃气泡，错落排布、轻微漂浮，像停在空气里。</li>
+    <li>心情用天气符号（晴/云/夜）表达，配色是清晨到黄昏的暖色天空，而不是常见的紫色渐变。</li>
+    <li>底部导航是一枚悬浮玻璃胶囊，整体更轻、更实验，但也最不像传统日记 App。</li>
+  </ul>
+</div>
+</body>
+</html>

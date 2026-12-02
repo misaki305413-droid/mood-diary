@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 B · 夜灯极简</title>
+<style>
+  :root{
+    --bg:#0B0B0D; --surface:#121216; --text:#EDE6D8; --muted:#948B7C;
+    --line:rgba(237,230,216,.13); --amber:#D8A657; --amber-soft:rgba(216,166,87,.14);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    background:#060607;color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 16px;
+  }
+  .back{position:fixed;top:14px;left:14px;z-index:99;padding:7px 12px;border-radius:999px;
+    background:rgba(237,230,216,.12);color:var(--text);font-size:12px;text-decoration:none;backdrop-filter:blur(8px)}
+  .phone{
+    position:relative;width:100%;max-width:390px;height:min(844px,calc(100dvh - 56px));
+    background:var(--bg);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 30px 70px rgba(0,0,0,.7),0 0 0 1px rgba(237,230,216,.06);
+  }
+  .glow{position:absolute;top:-170px;left:50%;width:420px;height:380px;transform:translateX(-50%);
+    background:radial-gradient(circle,rgba(216,166,87,.26),transparent 68%);
+    filter:blur(10px);animation:breathe 7s ease-in-out infinite;pointer-events:none}
+  @keyframes breathe{0%,100%{opacity:.55;transform:translateX(-50%) scale(1)}50%{opacity:.9;transform:translateX(-50%) scale(1.08)}}
+  .screen{position:relative;flex:1;overflow-y:auto;padding:38px 22px 14px;scrollbar-width:none;z-index:1}
+  .screen::-webkit-scrollbar{display:none}
+
+  .top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:26px}
+  .date-line{font-size:10px;letter-spacing:.28em;color:var(--muted);margin-bottom:10px}
+  h1{font-size:36px;font-weight:200;letter-spacing:.18em;margin:0}
+  .top-right{display:flex;align-items:center;gap:12px;padding-top:4px}
+  .streak{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+  .streak i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);display:block}
+  .icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;
+    color:var(--text);display:flex;align-items:center;justify-content:center}
+  .icon-btn svg{width:18px;height:18px}
+
+  .banner{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:14px 16px;
+    margin-bottom:26px;border:1px solid var(--line);border-radius:16px;background:rgba(237,230,216,.03);
+    color:var(--muted);font-size:13px;line-height:1.5}
+  .banner b{color:var(--text);font-weight:500}
+  .banner .arrow{margin-left:auto;color:var(--amber)}
+
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+  .section-title{font-size:10px;letter-spacing:.24em;color:var(--muted)}
+  .section-head .more{font-size:12px;color:var(--amber)}
+
+  .entry{position:relative;padding:17px 18px;margin-bottom:12px;border:1px solid var(--line);
+    border-radius:20px;background:rgba(237,230,216,.022)}
+  .entry-top{display:flex;align-items:center;gap:9px}
+  .dot{width:9px;height:9px;border-radius:50%;box-shadow:0 0 12px currentColor;flex:none}
+  .mood-name{font-size:15px;font-weight:500;letter-spacing:.04em}
+  .time{margin-left:auto;font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .note{margin-top:10px;font-size:14px;line-height:1.85;color:#C9C0B0;font-weight:300}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  .tags span{font-size:11px;color:var(--muted);padding:4px 10px;border-radius:999px;
+    border:1px solid var(--line)}
+
+  .history-head{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px}
+
+  .dock{position:relative;flex:none;z-index:2;padding:10px 16px calc(8px + env(safe-area-inset-bottom));
+    border-top:1px solid var(--line);background:rgba(11,11,13,.86);backdrop-filter:blur(16px)}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+  .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    min-height:46px;font-size:10px;color:var(--muted);letter-spacing:.04em}
+  .tab svg{width:20px;height:20px}
+  .tab.active{color:var(--amber)}
+  .record{width:52px;height:52px;border-radius:50%;margin:0 auto;background:var(--amber);color:#181206;
+    font-size:26px;font-weight:300;line-height:1;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 24px rgba(216,166,87,.4);transform:translateY(-10px)}
+  .record span{padding-bottom:3px}
+
+  .notes{max-width:390px;font-size:13px;line-height:1.8;color:#9A9184;padding:4px 4px 24px}
+  .notes h2{font-size:16px;font-weight:500;color:var(--text);margin:0 0 8px;letter-spacing:.06em}
+  .notes ul{margin:0;padding-left:18px}
+  .fade{animation:fadeUp .6s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (max-width:599px){
+    body{padding:0;gap:0;background:var(--bg)}
+    .phone{height:100dvh;max-width:none;border-radius:0;box-shadow:none}
+    .notes,.back{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="back" href="./index.html">← 返回总览</a>
+<div class="phone">
+  <div class="glow"></div>
+  <div class="screen">
+    <header class="top fade">
+      <div>
+        <p class="date-line">12 · 02 · 周三</p>
+        <h1>今天</h1>
+      </div>
+      <div class="top-right">
+        <span class="streak"><i></i>12 天</span>
+        <button class="icon-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <button class="banner fade" style="animation-delay:.06s">
+      <span>✍️</span><span><b>一条记录还没写完</b>，点这里继续</span><span class="arrow">›</span>
+    </button>
+
+    <div class="section-head fade" style="animation-delay:.12s">
+      <span class="section-title">今天</span>
+      <span class="more">搜索</span>
+    </div>
+
+    <article class="entry fade" style="animation-delay:.16s">
+      <div class="entry-top">
+        <span class="dot" style="background:#E3B96B;color:#E3B96B"></span>
+        <span class="mood-name">很好</span>
+        <span class="time">14:20</span>
+      </div>
+      <p class="note">午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+      <div class="tags"><span>看书</span><span>天气好</span><span>独处</span></div>
+    </article>
+
+    <article class="entry fade" style="animation-delay:.22s">
+      <div class="entry-top">
+        <span class="dot" style="background:#93A79F;color:#93A79F"></span>
+        <span class="mood-name">一般</span>
+        <span class="time">09:05</span>
+      </div>
+      <p class="note">起得有点晚，咖啡没来得及喝完就出门了。算不上糟，只是有点赶。</p>
+      <div class="tags"><span>通勤</span><span>没睡够</span></div>
+    </article>
+
+    <div class="history-head fade" style="animation-delay:.28s">
+      <span class="section-title">更早</span>
+      <span class="more">全部</span>
+    </div>
+
+    <article class="entry fade" style="animation-delay:.32s">
+      <div class="entry-top">
+        <span class="dot" style="background:#9DBD8A;color:#9DBD8A"></span>
+        <span class="mood-name">不错</span>
+        <span class="time">昨天 · 22:41</span>
+      </div>
+      <p class="note">和朋友吃了顿很久没吃的面，聊到路灯都亮起来。</p>
+      <div class="tags"><span>见朋友</span><span>吃饭</span></div>
+    </article>
+  </div>
+
+  <div class="dock">
+    <nav class="tabs">
+      <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.8 14.2c.8 1.1 1.9 1.7 3.2 1.7s2.4-.6 3.2-1.7M9.4 9.8h.01M14.6 9.8h.01"/></svg><span>今日</span></button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>日历</span></button>
+      <button class="record" aria-label="记录"><span>＋</span></button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5.5 19v-6M12 19V6M18.5 19v-9"/></svg><span>统计</span></button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7.5h8M16 7.5h4M4 16.5h4M12 16.5h8"/><circle cx="14" cy="7.5" r="2"/><circle cx="10" cy="16.5" r="2"/></svg><span>设置</span></button>
+    </nav>
+  </div>
+</div>
+
+<div class="notes">
+  <h2>方案 B · 夜灯极简</h2>
+  <ul>
+    <li>深色优先，近黑底配暖米色文字与单一琥珀强调色，顶部有一层缓慢呼吸的暖光。</li>
+    <li>情绪用「发光色点 + 文字」表达，不再依赖 emoji，整体更安静、私密。</li>
+    <li>卡片改为 1px 描边、无投影；底部导航正中嵌入凸起记录键，取代悬浮按钮。</li>
+    <li>动效克制，仅保留首屏淡入与光晕呼吸，适合睡前使用。</li>
+  </ul>
+</div>
+</body>
+</html>

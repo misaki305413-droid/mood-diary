@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方案 D · 触感精修</title>
+<style>
+  :root{
+    --bg:#F5F5F7; --surface:#FFFFFF; --sunken:rgba(20,20,25,.05); --ink:#14141A; --ink2:#5F5F6B;
+    --ink3:#9A9AA4; --line:rgba(20,20,25,.09); --accent:#6A7FD6; --accent-strong:#5568C4;
+    --accent-soft:rgba(106,127,214,.16); --shadow:0 1px 2px rgba(20,20,25,.04),0 6px 18px rgba(20,20,25,.06);
+    color-scheme:light;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{--bg:#0D0D10;--surface:#17171C;--sunken:rgba(255,255,255,.07);--ink:#F2F2F6;--ink2:#A4A4B0;
+      --ink3:#75757F;--line:rgba(255,255,255,.1);--accent:#8B9EF0;--accent-strong:#7B8EE0;
+      --accent-soft:rgba(139,158,240,.2);--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.28);color-scheme:dark;}
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;height:100%}
+  body{
+    background:#DFE3EA;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 16px;
+  }
+  @media (prefers-color-scheme:dark){body{background:#050507}}
+  .back{position:fixed;top:14px;left:14px;z-index:99;padding:7px 12px;border-radius:999px;
+    background:rgba(20,20,25,.72);color:#fff;font-size:12px;text-decoration:none;backdrop-filter:blur(8px)}
+  .phone{position:relative;width:100%;max-width:390px;height:min(844px,calc(100dvh - 56px));
+    background:var(--bg);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;
+    box-shadow:0 30px 70px rgba(20,20,25,.22)}
+  .screen{flex:1;overflow-y:auto;padding:30px 18px 14px;scrollbar-width:none}
+  .screen::-webkit-scrollbar{display:none}
+
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .date-line{font-size:12px;letter-spacing:.06em;color:var(--ink3);margin-bottom:2px}
+  h1{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0}
+  .top-right{display:flex;align-items:center;gap:10px}
+  .icon-btn{width:44px;height:44px;border-radius:50%;background:var(--surface);color:var(--ink2);
+    box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center}
+  .icon-btn svg{width:19px;height:19px}
+  .pill{display:flex;flex-direction:column;align-items:center;justify-content:center;
+    min-width:64px;height:50px;padding:0 12px;background:var(--surface);border-radius:15px;box-shadow:var(--shadow)}
+  .pill b{font-size:20px;line-height:1.05;color:var(--accent)}
+  .pill span{font-size:10px;color:var(--ink3)}
+
+  .banner{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:14px 15px;
+    margin-bottom:16px;border-radius:15px;background:var(--accent-soft);font-size:13.5px;line-height:1.5;color:var(--ink)}
+  .banner .arrow{margin-left:auto;color:var(--ink2);font-size:18px}
+
+  .section-head{display:flex;align-items:center;justify-content:space-between;margin:26px 2px 10px}
+  .section-title{font-size:12px;letter-spacing:.08em;color:var(--ink3)}
+  .section-head .more{font-size:14px;color:var(--accent);font-weight:600}
+
+  .entry{position:relative;display:flex;gap:13px;width:100%;text-align:left;padding:16px;
+    background:var(--surface);border-radius:18px;box-shadow:var(--shadow);margin-bottom:11px;overflow:hidden}
+  .entry::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:0 3px 3px 0;
+    background:var(--mood,var(--accent))}
+  .entry:active{transform:scale(.995);opacity:.92}
+  .mood{width:42px;height:42px;border-radius:50%;background:var(--sunken);display:flex;align-items:center;
+    justify-content:center;font-size:22px;flex:none}
+  .entry-body{flex:1;min-width:0}
+  .entry-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .entry-mood{font-size:15.5px;font-weight:600}
+  .entry-time{font-size:12px;color:var(--ink3);flex:none}
+  .entry-note{margin-top:6px;font-size:14.5px;line-height:1.6;color:var(--ink2);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+  .tags span{font-size:12px;color:var(--ink2);background:var(--sunken);border-radius:999px;padding:5px 10px}
+  .photos{display:flex;gap:7px;margin-top:10px}
+  .photos i{width:78px;height:78px;border-radius:11px;background:linear-gradient(135deg,#B9C4E8,#8E9AC8);display:block}
+
+  .sheet-demo{margin:18px 2px 0;width:calc(100% - 4px);height:48px;border-radius:14px;background:var(--sunken);
+    color:var(--ink2);font-size:14px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .sheet-demo:active{opacity:.7}
+
+  .dock{flex:none;padding:8px 12px calc(6px + env(safe-area-inset-bottom));
+    background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:saturate(180%) blur(18px);
+    -webkit-backdrop-filter:saturate(180%) blur(18px);border-top:1px solid var(--line)}
+  .tabs{display:grid;grid-template-columns:repeat(5,1fr);align-items:end}
+  .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    min-height:48px;font-size:10px;color:var(--ink3)}
+  .tab svg{width:22px;height:22px}
+  .tab.active{color:var(--accent)}
+  .record{width:54px;height:54px;border-radius:50%;margin:0 auto;background:var(--accent);color:#fff;
+    font-size:28px;font-weight:300;display:flex;align-items:center;justify-content:center;
+    transform:translateY(-10px);box-shadow:0 8px 20px rgba(106,127,214,.42)}
+  .record:active{transform:translateY(-10px) scale(.94)}
+  .record span{padding-bottom:3px}
+
+  .sheet-overlay{position:absolute;inset:0;z-index:60;background:rgba(0,0,0,.42);
+    opacity:0;pointer-events:none;transition:opacity .2s ease;display:flex;align-items:flex-end}
+  .sheet-overlay.open{opacity:1;pointer-events:auto}
+  .sheet{width:100%;background:var(--surface);border-radius:26px 26px 0 0;
+    padding:10px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);
+    transition:transform .26s cubic-bezier(.32,.72,0,1);max-height:80%}
+  .sheet-overlay.open .sheet{transform:translateY(0)}
+  .handle{width:38px;height:4px;border-radius:99px;background:var(--line);margin:0 auto 16px}
+  .sheet h3{font-size:18px;margin:0 0 6px}
+  .sheet p{font-size:14px;line-height:1.6;color:var(--ink2);margin:0 0 18px}
+  .sheet .row{display:flex;gap:10px}
+  .sheet .row button{flex:1;height:48px;border-radius:13px;font-size:15px;font-weight:500;
+    background:var(--sunken);color:var(--ink)}
+  .sheet .row .primary{background:var(--accent);color:#fff}
+
+  .notes{max-width:390px;font-size:13px;line-height:1.8;color:#5F5F6B;padding:4px 4px 24px}
+  @media (prefers-color-scheme:dark){.notes{color:#A4A4B0}}
+  .notes h2{font-size:16px;color:var(--ink);margin:0 0 8px}
+  .notes ul{margin:0;padding-left:18px}
+  .fade{animation:fadeUp .45s ease both}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  @media (max-width:599px){
+    body{padding:0;gap:0;background:var(--bg)}
+    .phone{height:100dvh;max-width:none;border-radius:0;box-shadow:none}
+    .notes,.back{display:none}
+  }
+</style>
+</head>
+<body>
+<a class="back" href="./index.html">← 返回总览</a>
+<div class="phone">
+  <div class="screen">
+    <header class="top fade">
+      <div>
+        <p class="date-line">12月2日 周三</p>
+        <h1>今天</h1>
+      </div>
+      <div class="top-right">
+        <button class="icon-btn" aria-label="搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>
+        </button>
+        <div class="pill"><b>12</b><span>连续天数</span></div>
+      </div>
+    </header>
+
+    <button class="banner fade" style="animation-delay:.05s">
+      <span>✍️</span><span>有一条未完成的记录，点这里继续</span><span class="arrow">›</span>
+    </button>
+
+    <article class="entry fade" style="animation-delay:.1s;--mood:#E3B96B">
+      <div class="mood">😄</div>
+      <div class="entry-body">
+        <div class="entry-top"><span class="entry-mood">很好</span><span class="entry-time">14:20</span></div>
+        <p class="entry-note">午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+        <div class="tags"><span>看书</span><span>天气好</span><span>独处</span></div>
+        <div class="photos"><i></i><i></i></div>
+      </div>
+    </article>
+
+    <article class="entry fade" style="animation-delay:.15s;--mood:#93A79F">
+      <div class="mood">😐</div>
+      <div class="entry-body">
+        <div class="entry-top"><span class="entry-mood">一般</span><span class="entry-time">09:05</span></div>
+        <p class="entry-note">起得有点晚，咖啡没来得及喝完就出门了。算不上糟，只是有点赶。</p>
+        <div class="tags"><span>通勤</span><span>没睡够</span></div>
+      </div>
+    </article>
+
+    <div class="section-head fade" style="animation-delay:.2s">
+      <span class="section-title">更早</span>
+      <span class="more">搜索与筛选</span>
+    </div>
+
+    <article class="entry fade" style="animation-delay:.24s;--mood:#9DBD8A">
+      <div class="mood">🙂</div>
+      <div class="entry-body">
+        <div class="entry-top"><span class="entry-mood">不错</span><span class="entry-time">昨天 22:41</span></div>
+        <p class="entry-note">和朋友吃了顿很久没吃的面，聊到路灯都亮起来。</p>
+        <div class="tags"><span>见朋友</span><span>吃饭</span></div>
+      </div>
+    </article>
+
+    <button class="sheet-demo fade" id="openSheet" style="animation-delay:.28s">试试新的底部抽屉样式 ↕</button>
+  </div>
+
+  <div class="dock">
+    <nav class="tabs">
+      <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M8.8 14.2c.8 1.1 1.9 1.7 3.2 1.7s2.4-.6 3.2-1.7M9.4 9.8h.01M14.6 9.8h.01"/></svg><span>今日</span></button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>日历</span></button>
+      <button class="record" aria-label="记录心情"><span>＋</span></button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 19v-6M12 19V6M18.5 19v-9"/></svg><span>统计</span></button>
+      <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7.5h8M16 7.5h4M4 16.5h4M12 16.5h8"/><circle cx="14" cy="7.5" r="2"/><circle cx="10" cy="16.5" r="2"/></svg><span>设置</span></button>
+    </nav>
+  </div>
+
+  <div class="sheet-overlay" id="overlay">
+    <div class="sheet">
+      <div class="handle"></div>
+      <h3>删除这条记录？</h3>
+      <p>照片也会一并删除，无法恢复。这个确认框改为从底部弹出，拇指更容易操作。</p>
+      <div class="row">
+        <button id="cancelSheet">取消</button>
+        <button class="primary">删除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="notes">
+  <h2>方案 D · 触感精修</h2>
+  <ul>
+    <li>保留现有配色和卡片语言，重点修手机端：所有可点元素 ≥44px，正文提升到 14.5–15px。</li>
+    <li>FAB 并入底部导航正中，避免遮挡最后一条记录；保留大圆记录键。</li>
+    <li>弹窗改为底部抽屉（可点上方按钮体验），键盘弹起时更不容易被遮。</li>
+    <li>其它：日历格加大、像素图支持横向滑动、允许双指缩放、减少动效偏好适配。</li>
+  </ul>
+</div>
+
+<script>
+  const overlay = document.getElementById('overlay');
+  document.getElementById('openSheet').addEventListener('click', () => overlay.classList.add('open'));
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.classList.remove('open'); });
+  document.getElementById('cancelSheet').addEventListener('click', () => overlay.classList.remove('open'));
+</script>
+</body>
+</html>

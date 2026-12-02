@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>字体选择 · 圆体候选</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@300;400;500&family=M+PLUS+Rounded+1c:wght@300;400;500;700;800&family=Yusei+Magic&family=ZCOOL+KuaiLe&family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap');
+  :root{
+    --bg:#0C0E11; --card:#14171B; --line:rgba(233,230,223,.12); --ink:#E9E6DF;
+    --muted:#8C9096; --accent:#E8B15A; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(120% 70% at 50% 0%,#191C20,#0B0D0F 70%);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    padding:44px 24px 110px;min-height:100vh}
+  header{max-width:980px;margin:0 auto 30px}
+  .eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.34em;color:var(--accent);margin:0 0 14px}
+  h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.02em;margin:0 0 12px;font-weight:600}
+  header p{font-size:14px;line-height:1.8;color:var(--muted);margin:0;max-width:680px}
+  .back{display:inline-block;margin-top:16px;font-size:12px;color:var(--accent);text-decoration:none}
+  .back:hover{text-decoration:underline}
+
+  .font-card{max-width:980px;margin:0 auto 18px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;overflow:hidden;cursor:pointer;transition:border-color .18s ease,transform .18s ease}
+  .font-card:hover{border-color:rgba(233,230,223,.28)}
+  .font-card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .f-head{display:flex;align-items:baseline;gap:14px;padding:17px 22px 14px;border-bottom:1px solid var(--line)}
+  .f-num{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.1em;flex:none}
+  .f-name{font-family:var(--f);font-weight:var(--fw,700);font-size:clamp(22px,3vw,30px);line-height:1.1;letter-spacing:.01em}
+  .f-meta{margin-left:auto;text-align:right;font-size:11px;line-height:1.6;color:var(--muted);flex:none}
+  .badge{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:999px;background:rgba(232,177,90,.16);
+    color:var(--accent);font-size:10px;vertical-align:3px;letter-spacing:.04em}
+
+  .samples{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;padding:16px 22px}
+  .river-sample{border-radius:16px;padding:17px 18px;color:#F7EFE2;
+    background:linear-gradient(150deg,#0D2B2A,#17443D 32%,#3F6B52 56%,#8E8452 78%,#C89355 100%)}
+  .r-top{font-family:var(--mono);font-size:9px;letter-spacing:.24em;opacity:.6;margin:0 0 8px}
+  .river-sample h3{font-family:var(--f);font-weight:var(--fw,800);font-size:30px;margin:0 0 10px;letter-spacing:.01em}
+  .r-mood{display:flex;align-items:baseline;gap:8px}
+  .r-mood b{font-family:var(--f);font-weight:var(--fw,800);font-size:20px}
+  .r-mood i{font-family:var(--mono);font-style:normal;font-size:8px;letter-spacing:.14em;opacity:.6}
+  .river-sample p{font-family:var(--f);font-weight:var(--weight,400);font-size:13px;line-height:1.8;
+    color:rgba(247,239,226,.86);margin:7px 0 0}
+  .r-tags{font-family:var(--mono);font-size:9px;letter-spacing:.12em;opacity:.6;margin-top:9px}
+
+  .film-sample{display:flex;background:#0B0908;border-radius:4px;overflow:hidden}
+  .sprocket{width:14px;flex:none;background:repeating-linear-gradient(to bottom,rgba(232,226,214,.7) 0 8px,transparent 8px 19px)}
+  .film-inner{flex:1;min-width:0;padding:11px 12px 12px;background:#1B1714}
+  .film-shot{position:relative;height:62px;margin-bottom:8px;overflow:hidden;
+    background:radial-gradient(100% 90% at 24% 16%,rgba(255,224,170,.85),transparent 55%),
+      linear-gradient(150deg,#4A3524,#241A15 70%)}
+  .film-shot span{position:absolute;left:7px;top:5px;font-family:var(--mono);font-size:8px;color:rgba(232,226,214,.85)}
+  .f-mood{font-family:var(--f);font-weight:var(--fw,800);font-size:17px;color:#E3B96B;letter-spacing:.02em}
+  .f-mood small{font-family:var(--mono);font-size:7.5px;color:rgba(232,226,214,.5);margin-left:5px;letter-spacing:.1em}
+  .film-sample p{font-family:var(--f);font-weight:var(--weight,400);font-size:11.5px;line-height:1.7;
+    color:rgba(232,226,214,.78);margin:5px 0 0}
+  .f-code{font-family:var(--mono);font-size:8px;color:rgba(232,226,214,.45);margin-top:5px;letter-spacing:.08em}
+
+  .f-foot{padding:0 22px 15px;font-family:var(--mono);font-size:9.5px;line-height:1.7;color:var(--muted);word-break:break-word}
+  .f-foot b{color:rgba(233,230,223,.7);font-weight:500}
+
+  .bar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,20px);z-index:20;display:flex;align-items:center;gap:14px;
+    padding:11px 18px;border-radius:999px;background:rgba(20,23,27,.92);border:1px solid var(--line);
+    backdrop-filter:blur(16px);font-size:13px;color:var(--muted);opacity:0;pointer-events:none;transition:.2s ease}
+  .bar.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+  .bar b{color:var(--ink);font-weight:600}
+  .bar button{font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:760px){
+    body{padding:28px 14px 110px}
+    .samples{grid-template-columns:1fr;gap:12px;padding:14px}
+    .f-head{flex-wrap:wrap;gap:6px 12px;padding:15px 16px 12px}
+    .f-meta{margin-left:0;text-align:left;width:100%}
+    .f-foot{padding:0 16px 14px}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">TYPE TEST · 圆体候选</p>
+    <h1>挑一款字体</h1>
+    <p>同一句「今天 / 很好 / 午后的阳光落在书桌上」，分别放在情绪河流的色带和胶片手帐的底片里。点选卡片即可标记，选好后告诉我编号。</p>
+    <a class="back" href="./bold.html">← 返回第二轮总览</a>
+  </header>
+
+  <article class="font-card" data-name="01 系统圆体" style="--f:'Yuanti SC','YouYuan','M PLUS Rounded 1c','PingFang SC',sans-serif;--fw:800">
+    <div class="f-head">
+      <span class="f-num">01</span>
+      <span class="f-name">系统圆体</span>
+      <div class="f-meta">Yuanti SC / 幼圆<br>最自然 · 随系统变化</div>
+    </div>
+    <div class="samples">
+      <div class="river-sample">
+        <p class="r-top">TODAY · 12.02</p>
+        <h3>今天</h3>
+        <div class="r-mood"><b>很好</b><i>LEVEL 05</i></div>
+        <p>午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+        <div class="r-tags">看书 · 天气好 · 独处</div>
+      </div>
+      <div class="film-sample">
+        <div class="sprocket"></div>
+        <div class="film-inner">
+          <div class="film-shot"><span>12A · 14:20</span></div>
+          <div class="f-mood">很好 <small>L5 / WELL</small></div>
+          <p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p>
+          <div class="f-code">#看书 #天气好</div>
+        </div>
+        <div class="sprocket"></div>
+      </div>
+    </div>
+    <div class="f-foot"><b>CSS：</b>"Yuanti SC","YouYuan","M PLUS Rounded 1c","PingFang SC",sans-serif</div>
+  </article>
+
+  <article class="font-card" data-name="02 Zen Maru Gothic" style="--f:'Zen Maru Gothic','Yuanti SC','PingFang SC',sans-serif;--fw:700">
+    <div class="f-head">
+      <span class="f-num">02</span>
+      <span class="f-name">Zen Maru Gothic <span class="badge">推荐</span></span>
+      <div class="f-meta">禅圆体 · 5 档字重<br>柔和 · 正文最舒服</div>
+    </div>
+    <div class="samples">
+      <div class="river-sample">
+        <p class="r-top">TODAY · 12.02</p>
+        <h3>今天</h3>
+        <div class="r-mood"><b>很好</b><i>LEVEL 05</i></div>
+        <p>午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+        <div class="r-tags">看书 · 天气好 · 独处</div>
+      </div>
+      <div class="film-sample">
+        <div class="sprocket"></div>
+        <div class="film-inner">
+          <div class="film-shot"><span>12A · 14:20</span></div>
+          <div class="f-mood">很好 <small>L5 / WELL</small></div>
+          <p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p>
+          <div class="f-code">#看书 #天气好</div>
+        </div>
+        <div class="sprocket"></div>
+      </div>
+    </div>
+    <div class="f-foot"><b>CSS：</b>"Zen Maru Gothic","Yuanti SC","PingFang SC",sans-serif</div>
+  </article>
+
+  <article class="font-card" data-name="03 M PLUS Rounded 1c" style="--f:'M PLUS Rounded 1c','Yuanti SC','PingFang SC',sans-serif;--fw:800">
+    <div class="f-head">
+      <span class="f-num">03</span>
+      <span class="f-name">M PLUS Rounded 1c</span>
+      <div class="f-meta">7 档字重 · 跨平台一致<br>饱满 · 标题有分量</div>
+    </div>
+    <div class="samples">
+      <div class="river-sample">
+        <p class="r-top">TODAY · 12.02</p>
+        <h3>今天</h3>
+        <div class="r-mood"><b>很好</b><i>LEVEL 05</i></div>
+        <p>午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+        <div class="r-tags">看书 · 天气好 · 独处</div>
+      </div>
+      <div class="film-sample">
+        <div class="sprocket"></div>
+        <div class="film-inner">
+          <div class="film-shot"><span>12A · 14:20</span></div>
+          <div class="f-mood">很好 <small>L5 / WELL</small></div>
+          <p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p>
+          <div class="f-code">#看书 #天气好</div>
+        </div>
+        <div class="sprocket"></div>
+      </div>
+    </div>
+    <div class="f-foot"><b>CSS：</b>"M PLUS Rounded 1c","Yuanti SC","PingFang SC",sans-serif</div>
+  </article>
+
+  <article class="font-card" data-name="04 Kiwi Maru" style="--f:'Kiwi Maru','Yuanti SC','Songti SC',serif;--fw:500">
+    <div class="f-head">
+      <span class="f-num">04</span>
+      <span class="f-name">Kiwi Maru</span>
+      <div class="f-meta">圆润明朝 · 3 档字重<br>纸感 · 更像手帐</div>
+    </div>
+    <div class="samples">
+      <div class="river-sample">
+        <p class="r-top">TODAY · 12.02</p>
+        <h3>今天</h3>
+        <div class="r-mood"><b>很好</b><i>LEVEL 05</i></div>
+        <p>午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+        <div class="r-tags">看书 · 天气好 · 独处</div>
+      </div>
+      <div class="film-sample">
+        <div class="sprocket"></div>
+        <div class="film-inner">
+          <div class="film-shot"><span>12A · 14:20</span></div>
+          <div class="f-mood">很好 <small>L5 / WELL</small></div>
+          <p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p>
+          <div class="f-code">#看书 #天气好</div>
+        </div>
+        <div class="sprocket"></div>
+      </div>
+    </div>
+    <div class="f-foot"><b>CSS：</b>"Kiwi Maru","Yuanti SC","Songti SC",serif</div>
+  </article>
+
+  <article class="font-card" data-name="05 站酷快乐体" style="--f:'ZCOOL KuaiLe','Yuanti SC','PingFang SC',sans-serif;--fw:400">
+    <div class="f-head">
+      <span class="f-num">05</span>
+      <span class="f-name">站酷快乐体</span>
+      <div class="f-meta">ZCOOL KuaiLe · 单字重<br>活泼 · 只建议做标题</div>
+    </div>
+    <div class="samples">
+      <div class="river-sample">
+        <p class="r-top">TODAY · 12.02</p>
+        <h3>今天</h3>
+        <div class="r-mood"><b>很好</b><i>LEVEL 05</i></div>
+        <p>午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+        <div class="r-tags">看书 · 天气好 · 独处</div>
+      </div>
+      <div class="film-sample">
+        <div class="sprocket"></div>
+        <div class="film-inner">
+          <div class="film-shot"><span>12A · 14:20</span></div>
+          <div class="f-mood">很好 <small>L5 / WELL</small></div>
+          <p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p>
+          <div class="f-code">#看书 #天气好</div>
+        </div>
+        <div class="sprocket"></div>
+      </div>
+    </div>
+    <div class="f-foot"><b>CSS：</b>"ZCOOL KuaiLe","Yuanti SC","PingFang SC",sans-serif</div>
+  </article>
+
+  <article class="font-card" data-name="06 Yusei Magic" style="--f:'Yusei Magic','Yuanti SC','PingFang SC',sans-serif;--fw:400">
+    <div class="f-head">
+      <span class="f-num">06</span>
+      <span class="f-name">Yusei Magic</span>
+      <div class="f-meta">马克笔圆体 · 单字重<br>个性强 · 适合做亮点</div>
+    </div>
+    <div class="samples">
+      <div class="river-sample">
+        <p class="r-top">TODAY · 12.02</p>
+        <h3>今天</h3>
+        <div class="r-mood"><b>很好</b><i>LEVEL 05</i></div>
+        <p>午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
+        <div class="r-tags">看书 · 天气好 · 独处</div>
+      </div>
+      <div class="film-sample">
+        <div class="sprocket"></div>
+        <div class="film-inner">
+          <div class="film-shot"><span>12A · 14:20</span></div>
+          <div class="f-mood">很好 <small>L5 / WELL</small></div>
+          <p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p>
+          <div class="f-code">#看书 #天气好</div>
+        </div>
+        <div class="sprocket"></div>
+      </div>
+    </div>
+    <div class="f-foot"><b>CSS：</b>"Yusei Magic","Yuanti SC","PingFang SC",sans-serif</div>
+  </article>
+
+  <div class="bar" id="bar"><span>已选：<b id="picked">—</b></span><button id="clear">清除</button></div>
+
+<script>
+  const bar = document.getElementById('bar');
+  const picked = document.getElementById('picked');
+  document.querySelectorAll('.font-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.font-card').forEach((c) => c.classList.remove('selected'));
+      card.classList.add('selected');
+      picked.textContent = card.dataset.name;
+      bar.classList.add('show');
+    });
+  });
+  document.getElementById('clear').addEventListener('click', (event) => {
+    event.stopPropagation();
+    document.querySelectorAll('.font-card').forEach((c) => c.classList.remove('selected'));
+    bar.classList.remove('show');
+  });
+</script>
+</body>
+</html>
