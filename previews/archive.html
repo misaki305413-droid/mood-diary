@@ -33,7 +33,8 @@
   .mast span{opacity:.62}
 
   .screen{position:relative;z-index:1;flex:1;overflow-y:auto;
-    padding:18px 18px calc(84px + env(safe-area-inset-bottom));scrollbar-width:none}
+    padding:18px 18px calc(84px + env(safe-area-inset-bottom));scrollbar-width:none;display:none}
+  .screen.is-active{display:block}
   .screen::-webkit-scrollbar{display:none}
 
   .meta-line{font-family:var(--round);font-size:10px;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
@@ -95,6 +96,89 @@
   .barcode-label{display:flex;justify-content:space-between;font-family:var(--mono);font-size:8px;
     letter-spacing:.14em;color:var(--muted);margin-top:4px}
 
+  /* ---------- 日历 / 统计 / 设置 / 编辑 ---------- */
+  .arc-month{display:flex;align-items:center;justify-content:space-between;margin:2px 0 14px;
+    font-family:var(--round);font-size:14px}
+  .arc-month button{width:38px;height:38px;border:1px solid rgba(17,16,14,.3);border-radius:50%;
+    font-size:17px;color:var(--ink);display:flex;align-items:center;justify-content:center}
+  .arc-week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:5px;
+    font-size:9px;letter-spacing:.06em;color:var(--muted);text-align:center}
+  .arc-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .arc-cell{aspect-ratio:1;border:1px solid rgba(17,16,14,.22);border-radius:8px;background:transparent;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-family:var(--round);font-size:12px;color:var(--ink)}
+  .arc-cell.blank{border-color:transparent;pointer-events:none}
+  .arc-cell .dot{width:5px;height:5px;border-radius:2px;display:block}
+  .arc-cell.is-today{outline:1.5px solid var(--red);outline-offset:-1.5px}
+  .arc-cell.is-sel{background:var(--ink);color:var(--paper)}
+  .arc-day{margin-top:18px;border-top:2px solid var(--ink);padding-top:10px}
+  .arc-day h3{font-family:var(--round);font-size:13px;font-weight:500;margin:0 0 8px}
+  .arc-day .row{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid rgba(17,16,14,.2)}
+  .arc-day .row:last-child{border-bottom:0}
+  .arc-day .row b{font-size:13px;font-weight:500}
+  .arc-day .row p{font-size:12px;line-height:1.6;color:var(--muted);margin:2px 0 0}
+
+  .arc-hero{display:flex;align-items:baseline;gap:10px;margin:6px 0 16px}
+  .arc-hero b{font-size:52px;font-weight:500;line-height:1}
+  .arc-hero span{font-size:11px;color:var(--muted)}
+  .arc-hero em{margin-left:auto;font-style:normal;font-size:11px;color:var(--red)}
+  .arc-stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);
+    border-bottom:1px solid var(--ink);margin-bottom:14px}
+  .arc-stat{padding:9px 6px;border-right:1px solid rgba(17,16,14,.25)}
+  .arc-stat:last-child{border-right:0}
+  .arc-stat b{display:block;font-size:19px;font-weight:500}
+  .arc-stat span{font-size:8.5px;color:var(--muted)}
+  .arc-chart{border-top:1px solid rgba(17,16,14,.35);padding-top:8px;margin-bottom:14px}
+  .arc-chart .head{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);
+    letter-spacing:.06em;margin-bottom:4px}
+  .arc-trend{width:100%;height:110px;display:block}
+  .arc-dist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .arc-dist .row{display:flex;align-items:center;gap:8px;font-size:10.5px}
+  .arc-dist .name{width:38px;flex:none;color:var(--muted)}
+  .arc-dist .bar{flex:1;height:8px;border-radius:99px;background:rgba(17,16,14,.08);overflow:hidden}
+  .arc-dist .bar i{display:block;height:100%;border-radius:99px}
+  .arc-dist em{width:26px;text-align:right;font-style:normal;font-size:9px;color:var(--muted)}
+
+  .arc-group{border-top:2px solid var(--ink);margin-bottom:16px}
+  .arc-line{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 2px;border-bottom:1px solid rgba(17,16,14,.25);font-size:13px}
+  .arc-line .n{font-family:var(--round);font-size:9px;color:var(--muted);margin-right:8px}
+  .arc-line b{font-size:12px;font-weight:500}
+  .arc-switch{display:flex;border:1px solid rgba(17,16,14,.35);border-radius:8px;overflow:hidden}
+  .arc-switch button{padding:6px 10px;font-size:10px;color:var(--muted)}
+  .arc-switch button.on{background:var(--ink);color:var(--paper)}
+  .arc-export{width:100%;height:46px;background:var(--ink);color:var(--paper);border-radius:9px;
+    font-family:var(--round);font-size:13px;margin-top:4px}
+  .arc-note{font-size:10.5px;line-height:1.7;color:var(--muted);margin-top:10px}
+
+  .arc-editor{position:absolute;inset:0;z-index:60;background:var(--paper);display:flex;flex-direction:column;
+    transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+  .arc-editor.open{transform:none}
+  .arc-editor-head{display:flex;align-items:center;justify-content:space-between;
+    padding:calc(12px + env(safe-area-inset-top)) 18px 10px;border-bottom:2px solid var(--ink)}
+  .arc-editor-head button{font-family:var(--round);font-size:13px}
+  .arc-editor-head .save{font-weight:600}
+  .arc-editor-body{flex:1;overflow-y:auto;padding:16px 18px calc(30px + env(safe-area-inset-bottom))}
+  .arc-field{margin-bottom:20px}
+  .arc-field .lbl{font-size:9px;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+  .arc-moods{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+  .arc-mood{padding:9px 2px;border:1px solid rgba(17,16,14,.25);border-radius:8px;text-align:center;
+    font-size:9.5px;color:var(--muted)}
+  .arc-mood .e{display:block;font-size:18px;margin-bottom:3px}
+  .arc-mood.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+  .arc-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .arc-chip{padding:7px 10px;border:1px solid rgba(17,16,14,.28);border-radius:999px;
+    font-size:11px;color:var(--muted)}
+  .arc-chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .arc-textarea{width:100%;min-height:100px;border:1px solid rgba(17,16,14,.3);border-radius:8px;
+    padding:10px;background:transparent;font-family:var(--round);font-size:14px;line-height:1.75;resize:none}
+  .arc-photo{width:74px;height:74px;border:1px dashed rgba(17,16,14,.35);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--muted)}
+  .arc-toast{position:absolute;left:50%;bottom:88px;z-index:70;transform:translate(-50%,10px);
+    background:var(--ink);color:var(--paper);font-size:11px;padding:8px 14px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:.2s}
+  .arc-toast.show{opacity:1;transform:translate(-50%,0)}
+
   .dock{position:absolute;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);
     align-items:center;background:var(--ink);border-top:1px solid rgba(237,232,220,.18);
     padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
@@ -131,7 +215,7 @@
 <div class="phone">
   <div class="mast"><span>MOOD ARCHIVE · 私人档案</span><span>VOL. 02 / 2026</span></div>
 
-  <div class="screen">
+  <div class="screen is-active" data-screen="today">
     <header class="fade">
       <p class="meta-line">WED · 02 DEC 2026 · 阴转晴 · 18°C</p>
       <div class="hero">
@@ -201,12 +285,133 @@
     <div class="barcode-label fade" style="animation-delay:.34s"><span>026-1202-MOOD</span><span>LOCAL ONLY · NO.000128</span></div>
   </div>
 
+  <div class="screen" data-screen="calendar">
+    <header class="fade">
+      <p class="meta-line">DEC · 2026 · MOOD MAP</p>
+      <div class="hero">
+        <h1><span class="cn">日历</span><span class="num">12</span></h1>
+        <div class="side"><b>18</b>本月记录<br>覆盖 76%</div>
+      </div>
+    </header>
+    <div class="arc-month">
+      <button type="button" aria-label="上个月">‹</button>
+      <span>2026 年 12 月</span>
+      <button type="button" aria-label="下个月">›</button>
+    </div>
+    <div class="arc-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="arc-grid"></div>
+    <div class="arc-day">
+      <h3>12 月 2 日 · 周三</h3>
+      <div class="row"><span>😄</span><div><b>很好 · 14:20</b><p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p></div></div>
+      <div class="row"><span>😐</span><div><b>一般 · 09:05</b><p>起得有点晚，咖啡没来得及喝完就出门了。</p></div></div>
+    </div>
+  </div>
+
+  <div class="screen" data-screen="stats">
+    <header class="fade">
+      <p class="meta-line">MOOD ANALYTICS · 30 DAYS</p>
+      <div class="hero">
+        <h1><span class="cn">统计</span><span class="num">30</span></h1>
+        <div class="side"><b>46</b>记录条数<br>平均 3.8</div>
+      </div>
+    </header>
+    <div class="arc-hero"><b>3.8</b><span>平均心情</span><em>↑ 0.4 较上月</em></div>
+    <div class="arc-stats">
+      <div class="arc-stat"><b>46</b><span>记录条数</span></div>
+      <div class="arc-stat"><b>31</b><span>记录天数</span></div>
+      <div class="arc-stat"><b>12</b><span>连续天数</span></div>
+    </div>
+    <div class="arc-chart">
+      <div class="head"><span>心情走势</span><span>1 — 5 级 / 30 天</span></div>
+      <svg class="arc-trend" viewBox="0 0 320 110" preserveAspectRatio="none">
+        <path d="M4 82 L50 66 L96 72 L142 44 L188 52 L234 30 L280 38 L316 22 L316 110 L4 110 Z"
+          fill="rgba(17,16,14,.08)"/>
+        <path d="M4 82 L50 66 L96 72 L142 44 L188 52 L234 30 L280 38 L316 22" fill="none"
+          stroke="#11100E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="arc-chart">
+      <div class="head"><span>心情分布</span><span>30 天</span></div>
+      <div class="arc-dist">
+        <div class="row"><span class="name">很好</span><span class="bar"><i style="width:34%;background:#E3B96B"></i></span><em>34%</em></div>
+        <div class="row"><span class="name">不错</span><span class="bar"><i style="width:28%;background:#9DBD8A"></i></span><em>28%</em></div>
+        <div class="row"><span class="name">一般</span><span class="bar"><i style="width:22%;background:#93A79F"></i></span><em>22%</em></div>
+        <div class="row"><span class="name">不好</span><span class="bar"><i style="width:11%;background:#8D9DC0"></i></span><em>11%</em></div>
+        <div class="row"><span class="name">很糟</span><span class="bar"><i style="width:5%;background:#A08CB8"></i></span><em>5%</em></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" data-screen="settings">
+    <header class="fade">
+      <p class="meta-line">PREFERENCES · LOCAL ONLY</p>
+      <div class="hero">
+        <h1><span class="cn">设置</span><span class="num">06</span></h1>
+        <div class="side"><b>v1.0</b>本地加密<br>仅本机</div>
+      </div>
+    </header>
+    <div class="arc-group">
+      <div class="arc-line"><span><span class="n">01</span>界面主题</span>
+        <div class="arc-switch"><button type="button">河流</button><button type="button" class="on">档案</button></div>
+      </div>
+      <div class="arc-line"><span><span class="n">02</span>外观</span><b>跟随系统</b></div>
+      <div class="arc-line"><span><span class="n">03</span>自动锁定</span><b>5 分钟</b></div>
+      <div class="arc-line"><span><span class="n">04</span>每周起始</span><b>周一</b></div>
+    </div>
+    <div class="arc-group">
+      <div class="arc-line"><span><span class="n">05</span>导出备份</span><b>上次 3 天前</b></div>
+      <div class="arc-line"><span><span class="n">06</span>关于心情日记</span><b>v1.0</b></div>
+    </div>
+    <button class="arc-export" type="button">导出一次加密备份</button>
+    <p class="arc-note">日记内容使用密码加密后保存在本机，不会上传。</p>
+  </div>
+
+  <div class="arc-editor">
+    <div class="arc-editor-head">
+      <button type="button" data-close>取消</button>
+      <span class="meta-line" style="margin:0">12.02 · 周三</span>
+      <button type="button" class="save" data-save>保存</button>
+    </div>
+    <div class="arc-editor-body">
+      <div class="arc-field">
+        <p class="lbl">01 · 此刻心情</p>
+        <div class="arc-moods">
+          <button class="arc-mood" type="button"><span class="e">😖</span>很糟</button>
+          <button class="arc-mood" type="button"><span class="e">😕</span>不好</button>
+          <button class="arc-mood" type="button"><span class="e">😐</span>一般</button>
+          <button class="arc-mood" type="button"><span class="e">🙂</span>不错</button>
+          <button class="arc-mood on" type="button"><span class="e">😄</span>很好</button>
+        </div>
+      </div>
+      <div class="arc-field">
+        <p class="lbl">02 · 做了什么</p>
+        <div class="arc-chips">
+          <button class="arc-chip on" type="button">📖 看书</button>
+          <button class="arc-chip" type="button">🏃 运动</button>
+          <button class="arc-chip" type="button">👥 见朋友</button>
+          <button class="arc-chip" type="button">😴 睡得好</button>
+          <button class="arc-chip" type="button">🍳 做饭</button>
+        </div>
+      </div>
+      <div class="arc-field">
+        <p class="lbl">03 · 想写点什么</p>
+        <textarea class="arc-textarea" placeholder="可以留空"></textarea>
+      </div>
+      <div class="arc-field">
+        <p class="lbl">04 · 照片</p>
+        <button class="arc-photo" type="button" aria-label="添加照片">＋</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="arc-toast" id="archiveToast">已保存</div>
+
   <nav class="dock">
-    <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3.5" width="16" height="17"/><path d="M4 9h16M9 9v11.5"/></svg>今日</button>
-    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>日历</button>
-    <button class="record-btn" aria-label="记录">＋</button>
-    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16M8 15v-4M13 15V7M18 15v-6"/></svg>统计</button>
-    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>索引</button>
+    <button class="tab active" type="button" data-screen="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3.5" width="16" height="17"/><path d="M4 9h16M9 9v11.5"/></svg>今日</button>
+    <button class="tab" type="button" data-screen="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="15"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>日历</button>
+    <button class="record-btn" type="button" aria-label="记录">＋</button>
+    <button class="tab" type="button" data-screen="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V5M4 19h16M8 15v-4M13 15V7M18 15v-6"/></svg>统计</button>
+    <button class="tab" type="button" data-screen="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h16"/></svg>索引</button>
   </nav>
 </div>
 
@@ -217,7 +422,83 @@
     <li>不用 emoji：情绪由大号字重、等级代码和色块索引表达，正文改用衬线体。</li>
     <li>布局打破卡片：记录是编号条目，靠硬分割线与留白区分。</li>
     <li>底部是档案索引栏，记录键做成黑色方块，和整体排版语言一致。</li>
+    <li>这一版已包含今日、日历、统计、设置和编辑页：点底部 tab 切换，点中间「＋」打开编辑页。</li>
   </ul>
 </div>
+<script>
+  const screens = [...document.querySelectorAll('.screen[data-screen]')];
+  const tabs = [...document.querySelectorAll('.tab[data-screen]')];
+
+  function showScreen(id) {
+    screens.forEach((s) => s.classList.toggle('is-active', s.dataset.screen === id));
+    tabs.forEach((t) => t.classList.toggle('active', t.dataset.screen === id));
+    const active = screens.find((s) => s.dataset.screen === id);
+    if (active) active.scrollTop = 0;
+  }
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => showScreen(tab.dataset.screen)));
+
+  const grid = document.querySelector('.arc-grid');
+  const activeDays = new Set([1, 2, 3, 5, 6, 8, 9, 10, 12, 14, 15, 16, 18, 19, 20, 22, 23, 25, 26, 27, 29, 30]);
+  const colors = ['#9DBD8A', '#E3B96B', '#93A79F', '#8D9DC0', '#A08CB8'];
+  let day = 1;
+  for (let i = 0; i < 35; i += 1) {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'arc-cell';
+    if (i === 0 || day > 31) {
+      cell.classList.add('blank');
+    } else {
+      cell.innerHTML = `<span>${day}</span>`;
+      if (activeDays.has(day)) {
+        const dot = document.createElement('i');
+        dot.className = 'dot';
+        dot.style.background = day === 2 ? '#E3B96B' : colors[day % colors.length];
+        cell.appendChild(dot);
+      }
+      if (day === 2) cell.classList.add('is-today', 'is-sel');
+      cell.addEventListener('click', () => {
+        grid.querySelectorAll('.arc-cell').forEach((c) => c.classList.remove('is-sel'));
+        cell.classList.add('is-sel');
+      });
+      day += 1;
+    }
+    grid.appendChild(cell);
+  }
+
+  const editor = document.querySelector('.arc-editor');
+  const toast = document.getElementById('archiveToast');
+  let toastTimer = null;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  document.querySelector('.record-btn').addEventListener('click', () => editor.classList.add('open'));
+  editor.querySelector('[data-close]').addEventListener('click', () => editor.classList.remove('open'));
+  editor.querySelector('[data-save]').addEventListener('click', () => {
+    editor.classList.remove('open');
+    showToast('已保存');
+  });
+
+  document.querySelectorAll('.arc-mood').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.arc-mood').forEach((b) => b.classList.remove('on'));
+      btn.classList.add('on');
+    });
+  });
+  document.querySelectorAll('.arc-chip').forEach((btn) => {
+    btn.addEventListener('click', () => btn.classList.toggle('on'));
+  });
+  document.querySelectorAll('.arc-switch button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.arc-switch button').forEach((b) => b.classList.remove('on'));
+      btn.classList.add('on');
+      if (btn.textContent.trim() === '河流') showToast('河流主题在另一套预览里');
+    });
+  });
+</script>
 </body>
 </html>

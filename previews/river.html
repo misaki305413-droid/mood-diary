@@ -37,7 +37,8 @@
 
   .screen{position:relative;z-index:2;flex:1;overflow-y:auto;
     padding:calc(38px + env(safe-area-inset-top)) 24px calc(96px + env(safe-area-inset-bottom));
-    scrollbar-width:none}
+    scrollbar-width:none;display:none}
+  .screen.is-active{display:block}
   .screen::-webkit-scrollbar{display:none}
 
   .top{position:relative;margin-bottom:30px}
@@ -68,6 +69,94 @@
     filter:saturate(.82) contrast(1.04) brightness(.96)}
   .photo figcaption{font-family:var(--round);font-size:9px;letter-spacing:.03em;
     color:rgba(247,239,226,.5);padding:6px 2px 2px}
+
+  /* ---------- 日历 / 统计 / 设置 / 编辑 ---------- */
+  .month-bar{display:flex;align-items:center;justify-content:space-between;margin:4px 0 16px;
+    font-size:13px;color:var(--cream-2)}
+  .month-bar button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);
+    color:var(--cream);font-size:18px;display:flex;align-items:center;justify-content:center}
+  .week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:6px;
+    font-size:10px;color:var(--cream-3);text-align:center}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .cal-cell{aspect-ratio:1;border-radius:12px;background:rgba(247,239,226,.05);
+    border:1px solid rgba(247,239,226,.08);display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:4px;color:var(--cream-2);font-size:12px}
+  .cal-cell.blank{background:none;border:0;pointer-events:none}
+  .cal-cell .dot{width:5px;height:5px;border-radius:50%;display:block}
+  .cal-cell.is-today{border-color:rgba(247,239,226,.5)}
+  .cal-cell.is-sel{background:var(--cream);color:#14302C;border-color:var(--cream)}
+  .day-panel{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}
+  .day-title{font-size:12px;letter-spacing:.06em;color:var(--cream-3);margin:0 0 10px}
+  .day-entry{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+  .day-entry:last-child{border-bottom:0}
+  .day-entry .emoji{width:34px;height:34px;border-radius:50%;background:rgba(247,239,226,.08);
+    display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+  .day-entry b{display:block;font-size:14px;font-weight:700}
+  .day-entry p{margin:3px 0 0;font-size:12.5px;line-height:1.7;color:var(--cream-2)}
+
+  .stats-hero{display:flex;align-items:baseline;gap:10px;margin:4px 0 18px}
+  .stats-hero b{font-size:54px;font-weight:700;line-height:1}
+  .stats-hero span{font-size:12px;color:var(--cream-3)}
+  .stats-hero em{margin-left:auto;font-style:normal;font-size:12px;color:#CFE0A8}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+  .stat-cell{border:1px solid var(--line);border-radius:16px;padding:12px 10px;background:rgba(247,239,226,.05)}
+  .stat-cell b{display:block;font-size:21px;font-weight:700;line-height:1.1}
+  .stat-cell span{font-size:10px;color:var(--cream-3)}
+  .chart-card{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(247,239,226,.05);
+    margin-bottom:14px}
+  .chart-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;
+    font-size:10.5px;color:var(--cream-3)}
+  .chart-head b{font-size:13px;font-weight:500;color:var(--cream-2)}
+  .trend{width:100%;height:118px;display:block}
+  .dist-row{display:flex;align-items:center;gap:9px;margin-top:9px;font-size:11px;color:var(--cream-2)}
+  .dist-row .name{width:52px;flex:none}
+  .dist-row .bar{flex:1;height:6px;border-radius:99px;background:rgba(247,239,226,.12);overflow:hidden}
+  .dist-row .bar i{display:block;height:100%;border-radius:99px}
+  .dist-row em{width:26px;text-align:right;font-style:normal;font-size:10px;color:var(--cream-3)}
+
+  .setting-group{border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:rgba(247,239,226,.05);margin-bottom:14px}
+  .setting-line{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 15px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--cream-2)}
+  .setting-line:last-child{border-bottom:0}
+  .setting-line b{font-size:12.5px;font-weight:500;color:var(--cream)}
+  .theme-switch{display:flex;gap:3px;background:rgba(8,24,24,.35);padding:3px;border-radius:11px}
+  .theme-switch button{padding:6px 9px;border-radius:8px;font-size:11px;color:var(--cream-3)}
+  .theme-switch button.on{background:var(--cream);color:#14302C;font-weight:700}
+  .export-btn{width:100%;height:50px;border-radius:16px;background:var(--cream);color:#14302C;
+    font-size:14px;font-weight:700;margin-top:2px}
+  .setting-note{font-size:11px;line-height:1.7;color:var(--cream-3);margin-top:12px}
+
+  .editor-panel{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;
+    background:linear-gradient(180deg,#0A2123,#123832 58%,#1C483C);
+    transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
+  .editor-panel.open{transform:none}
+  .editor-head{display:flex;align-items:center;justify-content:space-between;
+    padding:calc(12px + env(safe-area-inset-top)) 18px 12px;border-bottom:1px solid var(--line)}
+  .editor-head button{font-size:14px;color:var(--cream-2)}
+  .editor-head .save{color:var(--cream);font-weight:700}
+  .editor-body{flex:1;overflow-y:auto;padding:18px 20px calc(32px + env(safe-area-inset-bottom))}
+  .field-label{font-size:11px;letter-spacing:.12em;color:var(--cream-3);margin:0 0 10px}
+  .mood-row2{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:22px}
+  .mood-btn{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px;
+    border-radius:14px;border:1.5px solid transparent;background:rgba(247,239,226,.06);
+    font-size:10px;color:var(--cream-2)}
+  .mood-btn .e{font-size:20px}
+  .mood-btn.on{border-color:var(--cream);background:rgba(247,239,226,.14);color:var(--cream);font-weight:700}
+  .chip-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px}
+  .chip2{padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--cream-2)}
+  .chip2.on{background:var(--cream);color:#14302C;border-color:var(--cream);font-weight:700}
+  .note2{width:100%;min-height:108px;border:1px solid var(--line);border-radius:14px;padding:12px;
+    background:rgba(247,239,226,.05);color:var(--cream);font-family:var(--round);font-size:14px;
+    line-height:1.7;resize:none}
+  .note2::placeholder{color:var(--cream-3)}
+  .photo-add2{width:78px;height:78px;border-radius:12px;border:1px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;color:var(--cream-3);font-size:24px}
+  .toast{position:absolute;left:50%;bottom:92px;z-index:70;transform:translate(-50%,10px);
+    background:rgba(8,24,24,.92);color:var(--cream);font-size:12px;letter-spacing:.04em;
+    padding:9px 16px;border-radius:999px;border:1px solid var(--line);opacity:0;pointer-events:none;
+    transition:opacity .2s ease,transform .2s ease}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 
   .dock{position:absolute;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;
     display:flex;padding:9px 8px;border-radius:22px;border:1px solid rgba(247,239,226,.2);
@@ -102,7 +191,7 @@
 <body>
 <a class="back" href="./bold.html">← 返回总览</a>
 <div class="phone">
-  <div class="screen">
+  <div class="screen is-active" data-screen="today">
     <header class="top fade">
       <p class="kicker">DEC · 02 / WED</p>
       <h1>今天</h1>
@@ -139,12 +228,138 @@
     </div>
   </div>
 
+  <div class="screen" data-screen="calendar">
+    <header class="top">
+      <div>
+        <p class="kicker">DECEMBER · 2026</p>
+        <h1>日历</h1>
+        <p class="sub">本月 18 条记录 · 覆盖 76%</p>
+      </div>
+      <span class="streak">MOOD MAP</span>
+    </header>
+    <div class="month-bar">
+      <button type="button" aria-label="上个月">‹</button>
+      <span>2026 年 12 月</span>
+      <button type="button" aria-label="下个月">›</button>
+    </div>
+    <div class="week-row"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+    <div class="cal-grid"></div>
+    <div class="day-panel">
+      <p class="day-title">12 月 2 日 · 周三</p>
+      <div class="day-entry">
+        <span class="emoji">😄</span>
+        <div><b>很好 · 14:20</b><p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p></div>
+      </div>
+      <div class="day-entry">
+        <span class="emoji">😐</span>
+        <div><b>一般 · 09:05</b><p>起得有点晚，咖啡没来得及喝完就出门了。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="screen" data-screen="stats">
+    <header class="top">
+      <div>
+        <p class="kicker">MOOD ANALYTICS</p>
+        <h1>统计</h1>
+        <p class="sub">近 30 天 · 46 条记录</p>
+      </div>
+      <span class="streak">TREND 30D</span>
+    </header>
+    <div class="stats-hero"><b>3.8</b><span>平均心情</span><em>↑ 0.4 较上月</em></div>
+    <div class="stat-row">
+      <div class="stat-cell"><b>46</b><span>记录条数</span></div>
+      <div class="stat-cell"><b>31</b><span>记录天数</span></div>
+      <div class="stat-cell"><b>12</b><span>连续天数</span></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-head"><b>心情走势</b><span>1 — 5 级</span></div>
+      <svg class="trend" viewBox="0 0 320 110" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="riverFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F7EFE2" stop-opacity=".3"/>
+            <stop offset="1" stop-color="#F7EFE2" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M4 80 L50 64 L96 70 L142 42 L188 50 L234 28 L280 36 L316 20 L316 110 L4 110 Z" fill="url(#riverFill)"/>
+        <path d="M4 80 L50 64 L96 70 L142 42 L188 50 L234 28 L280 36 L316 20" fill="none"
+          stroke="#F7EFE2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="316" cy="20" r="3.5" fill="#F7EFE2"/>
+      </svg>
+    </div>
+    <div class="chart-card">
+      <div class="chart-head"><b>心情分布</b><span>30 天</span></div>
+      <div class="dist-row"><span class="name">很好</span><span class="bar"><i style="width:34%;background:#E3B96B"></i></span><em>34%</em></div>
+      <div class="dist-row"><span class="name">不错</span><span class="bar"><i style="width:28%;background:#9DBD8A"></i></span><em>28%</em></div>
+      <div class="dist-row"><span class="name">一般</span><span class="bar"><i style="width:22%;background:#93A79F"></i></span><em>22%</em></div>
+      <div class="dist-row"><span class="name">不好</span><span class="bar"><i style="width:11%;background:#8D9DC0"></i></span><em>11%</em></div>
+      <div class="dist-row"><span class="name">很糟</span><span class="bar"><i style="width:5%;background:#A08CB8"></i></span><em>5%</em></div>
+    </div>
+  </div>
+
+  <div class="screen" data-screen="settings">
+    <header class="top">
+      <div>
+        <p class="kicker">PREFERENCES</p>
+        <h1>设置</h1>
+        <p class="sub">本地加密 · 仅这台设备</p>
+      </div>
+      <span class="streak">LOCAL ONLY</span>
+    </header>
+    <div class="setting-group">
+      <div class="setting-line"><span>界面主题</span>
+        <div class="theme-switch"><button type="button">档案</button><button type="button" class="on">河流</button></div>
+      </div>
+      <div class="setting-line"><span>外观</span><b>跟随系统</b></div>
+      <div class="setting-line"><span>自动锁定</span><b>5 分钟</b></div>
+      <div class="setting-line"><span>每周起始</span><b>周一</b></div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-line"><span>导出备份</span><b>上次 3 天前</b></div>
+      <div class="setting-line"><span>关于心情日记</span><b>v1.0</b></div>
+    </div>
+    <button class="export-btn" type="button">导出一次加密备份</button>
+    <p class="setting-note">日记内容使用密码加密后保存在本机，不会上传。</p>
+  </div>
+
+  <div class="editor-panel">
+    <div class="editor-head">
+      <button type="button" data-close>取消</button>
+      <span style="font-size:12px;letter-spacing:.1em;color:var(--cream-3)">12月2日 · 周三</span>
+      <button type="button" class="save" data-save>保存</button>
+    </div>
+    <div class="editor-body">
+      <p class="field-label">01 · 此刻心情</p>
+      <div class="mood-row2">
+        <button class="mood-btn" type="button"><span class="e">😖</span>很糟</button>
+        <button class="mood-btn" type="button"><span class="e">😕</span>不好</button>
+        <button class="mood-btn" type="button"><span class="e">😐</span>一般</button>
+        <button class="mood-btn" type="button"><span class="e">🙂</span>不错</button>
+        <button class="mood-btn on" type="button"><span class="e">😄</span>很好</button>
+      </div>
+      <p class="field-label">02 · 做了什么</p>
+      <div class="chip-row">
+        <button class="chip2 on" type="button">📖 看书</button>
+        <button class="chip2" type="button">🏃 运动</button>
+        <button class="chip2" type="button">👥 见朋友</button>
+        <button class="chip2" type="button">😴 睡得好</button>
+        <button class="chip2" type="button">🍳 做饭</button>
+      </div>
+      <p class="field-label">03 · 想写点什么</p>
+      <textarea class="note2" placeholder="可以留空"></textarea>
+      <p class="field-label" style="margin-top:20px">04 · 照片</p>
+      <button class="photo-add2" type="button" aria-label="添加照片">＋</button>
+    </div>
+  </div>
+
+  <div class="toast" id="riverToast">已保存</div>
+
   <nav class="dock">
-    <button class="tab active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 17c3-4 5 2 8-2s5 1 8-3"/><circle cx="12" cy="12" r="9" opacity=".35"/></svg><span>今天</span></button>
-    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>日历</span></button>
-    <button class="record" aria-label="记录">＋</button>
-    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 18l5-7 4 3 6-9"/></svg><span>统计</span></button>
-    <button class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>设置</span></button>
+    <button class="tab active" type="button" data-screen="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 17c3-4 5 2 8-2s5 1 8-3"/><circle cx="12" cy="12" r="9" opacity=".35"/></svg><span>今天</span></button>
+    <button class="tab" type="button" data-screen="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg><span>日历</span></button>
+    <button class="record" type="button" aria-label="记录">＋</button>
+    <button class="tab" type="button" data-screen="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 18l5-7 4 3 6-9"/></svg><span>统计</span></button>
+    <button class="tab" type="button" data-screen="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg><span>设置</span></button>
   </nav>
 </div>
 
@@ -155,7 +370,83 @@
     <li>每条记录是河流上的一个停靠点，靠左侧光点与竖线串起时间。</li>
     <li>情绪用大号衬线字 + 等级/天气标注表达，照片像漂在水面上的一个小切片。</li>
     <li>底部导航改为悬浮玻璃胶囊，不再占据整条底边。</li>
+    <li>这一版已包含今日、日历、统计、设置和编辑页：点底部 tab 切换，点中间「＋」打开编辑页。</li>
   </ul>
 </div>
+<script>
+  const screens = [...document.querySelectorAll('.screen[data-screen]')];
+  const tabs = [...document.querySelectorAll('.tab[data-screen]')];
+
+  function showScreen(id) {
+    screens.forEach((s) => s.classList.toggle('is-active', s.dataset.screen === id));
+    tabs.forEach((t) => t.classList.toggle('active', t.dataset.screen === id));
+    const active = screens.find((s) => s.dataset.screen === id);
+    if (active) active.scrollTop = 0;
+  }
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => showScreen(tab.dataset.screen)));
+
+  const grid = document.querySelector('.cal-grid');
+  const activeDays = new Set([1, 2, 3, 5, 6, 8, 9, 10, 12, 14, 15, 16, 18, 19, 20, 22, 23, 25, 26, 27, 29, 30]);
+  const colors = ['#9DBD8A', '#E3B96B', '#93A79F', '#8D9DC0', '#A08CB8'];
+  let day = 1;
+  for (let i = 0; i < 35; i += 1) {
+    const cell = document.createElement('button');
+    cell.type = 'button';
+    cell.className = 'cal-cell';
+    if (i === 0 || day > 31) {
+      cell.classList.add('blank');
+    } else {
+      cell.innerHTML = `<span>${day}</span>`;
+      if (activeDays.has(day)) {
+        const dot = document.createElement('i');
+        dot.className = 'dot';
+        dot.style.background = day === 2 ? '#E3B96B' : colors[day % colors.length];
+        cell.appendChild(dot);
+      }
+      if (day === 2) cell.classList.add('is-today', 'is-sel');
+      cell.addEventListener('click', () => {
+        grid.querySelectorAll('.cal-cell').forEach((c) => c.classList.remove('is-sel'));
+        cell.classList.add('is-sel');
+      });
+      day += 1;
+    }
+    grid.appendChild(cell);
+  }
+
+  const editor = document.querySelector('.editor-panel');
+  const toast = document.getElementById('riverToast');
+  let toastTimer = null;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  document.querySelector('.record').addEventListener('click', () => editor.classList.add('open'));
+  editor.querySelector('[data-close]').addEventListener('click', () => editor.classList.remove('open'));
+  editor.querySelector('[data-save]').addEventListener('click', () => {
+    editor.classList.remove('open');
+    showToast('已保存');
+  });
+
+  document.querySelectorAll('.mood-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mood-btn').forEach((b) => b.classList.remove('on'));
+      btn.classList.add('on');
+    });
+  });
+  document.querySelectorAll('.chip2').forEach((btn) => {
+    btn.addEventListener('click', () => btn.classList.toggle('on'));
+  });
+  document.querySelectorAll('.theme-switch button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.theme-switch button').forEach((b) => b.classList.remove('on'));
+      btn.classList.add('on');
+      if (btn.textContent.trim() === '档案') showToast('档案主题在另一套预览里');
+    });
+  });
+</script>
 </body>
 </html>
