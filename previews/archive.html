@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EDE8DC">
 <title>情绪档案 · Mood Archive</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Kiwi+Maru:wght@300;400;500&display=swap');
@@ -13,7 +14,8 @@
     --display:var(--round); --cn:var(--round); --serif:var(--round);
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;height:100%}
+  html{background:#CFC9BB}
+  html,body{margin:0;height:100%;overscroll-behavior-y:none}
   body{background:#CFC9BB;color:var(--ink);font-family:var(--cn);
     display:flex;flex-direction:column;align-items:center;gap:18px;padding:28px 16px}
   .back{position:fixed;top:14px;left:14px;z-index:99;padding:7px 12px;background:var(--ink);
@@ -92,15 +94,15 @@
     letter-spacing:.14em;color:var(--muted);margin-top:4px}
 
   .dock{position:absolute;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(5,1fr);
-    align-items:center;background:var(--paper);border-top:2px solid var(--ink);
+    align-items:center;background:var(--ink);border-top:1px solid rgba(237,232,220,.18);
     padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
   .tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:46px;
-    font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--muted)}
+    font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:rgba(237,232,220,.55)}
   .tab:active{opacity:.6}
   .tab svg{width:18px;height:18px}
-  .tab.active{color:var(--ink)}
+  .tab.active{color:var(--paper)}
   .tab.active::after{content:"";width:16px;height:3px;background:var(--red)}
-  .record-btn{width:42px;height:42px;margin:0 auto;background:var(--ink);color:var(--paper);font-size:22px;
+  .record-btn{width:42px;height:42px;margin:0 auto;background:var(--paper);color:var(--ink);font-size:22px;
     display:flex;align-items:center;justify-content:center;transform:translateY(-7px)}
   .record-btn:active{transform:translateY(-7px) scale(.94)}
 
@@ -114,6 +116,7 @@
     .index-item,.tab,.record-btn{transition:none}
   }
   @media (max-width:599px){
+    html{background:var(--paper)}
     body{padding:0;gap:0;background:var(--paper)}
     .phone{height:100dvh;max-width:none;box-shadow:none}
     .notes,.back{display:none}
