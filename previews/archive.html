@@ -42,8 +42,6 @@
   .hero{position:relative;display:flex;align-items:flex-end;gap:10px;padding-bottom:10px}
   h1{display:flex;align-items:baseline;gap:8px;margin:0;line-height:.8}
   h1 .cn{font-family:var(--cn);font-weight:500;font-size:62px;letter-spacing:-.01em}
-  h1 .num{font-family:var(--display);font-weight:500;font-size:96px;letter-spacing:.01em;color:transparent;
-    -webkit-text-stroke:1.3px var(--ink);line-height:.75}
   .hero .side{margin-left:auto;text-align:right;font-family:var(--round);font-size:9px;letter-spacing:.04em;
     color:var(--muted);line-height:1.8;padding-bottom:6px}
   .hero .side b{display:block;font-family:var(--display);font-size:21px;letter-spacing:.06em;color:var(--ink);font-weight:500}
@@ -218,7 +216,7 @@
     <header class="fade">
       <p class="meta-line">WED · 02 DEC 2026 · 阴转晴 · 18°C</p>
       <div class="hero">
-        <h1><span class="cn">今天</span><span class="num">02</span></h1>
+        <h1><span class="cn">今天</span></h1>
         <div class="side"><b>12</b>连续<br>记录天数</div>
       </div>
 
@@ -288,7 +286,7 @@
     <header class="fade">
       <p class="meta-line">DEC · 2026 · MOOD MAP</p>
       <div class="hero">
-        <h1><span class="cn">日历</span><span class="num">12</span></h1>
+        <h1><span class="cn">日历</span></h1>
         <div class="side"><b>18</b>本月记录<br>覆盖 76%</div>
       </div>
     </header>
@@ -310,7 +308,7 @@
     <header class="fade">
       <p class="meta-line">MOOD ANALYTICS · 30 DAYS</p>
       <div class="hero">
-        <h1><span class="cn">统计</span><span class="num">30</span></h1>
+        <h1><span class="cn">统计</span></h1>
         <div class="side"><b>46</b>记录条数<br>平均 3.8</div>
       </div>
     </header>
@@ -373,7 +371,7 @@
     </div>
     <div class="arc-editor-body">
       <div class="arc-field">
-        <p class="lbl">01 · 此刻心情</p>
+        <p class="lbl">此刻心情</p>
         <div class="arc-moods">
           <button class="arc-mood" type="button"><span class="e">😖</span>很糟</button>
           <button class="arc-mood" type="button"><span class="e">😕</span>不好</button>
@@ -383,7 +381,7 @@
         </div>
       </div>
       <div class="arc-field">
-        <p class="lbl">02 · 做了什么</p>
+        <p class="lbl">做了什么</p>
         <div class="arc-chips">
           <button class="arc-chip on" type="button">📖 看书</button>
           <button class="arc-chip" type="button">🏃 运动</button>
@@ -393,11 +391,11 @@
         </div>
       </div>
       <div class="arc-field">
-        <p class="lbl">03 · 想写点什么</p>
+        <p class="lbl">想写点什么</p>
         <textarea class="arc-textarea" placeholder="可以留空"></textarea>
       </div>
       <div class="arc-field">
-        <p class="lbl">04 · 照片</p>
+        <p class="lbl">照片</p>
         <button class="arc-photo" type="button" aria-label="添加照片">＋</button>
       </div>
     </div>
