@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mood-diary-v19';
+const CACHE_NAME = 'mood-diary-v20';
 const FONT_CACHE = 'mood-diary-fonts-v1';
 
 const ASSETS = [
@@ -39,7 +39,14 @@ const ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) => Promise.all(
+        ASSETS.map(async (url) => {
+          const request = new Request(url, { cache: 'reload' });
+          const response = await fetch(request);
+          if (!response.ok) throw new Error(`Failed to cache ${url}`);
+          await cache.put(request, response);
+        })
+      ))
       .then(() => self.skipWaiting())
   );
 });
