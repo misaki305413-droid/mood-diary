@@ -125,7 +125,6 @@
   .theme-switch button.on{background:var(--cream);color:#14302C;font-weight:700}
   .export-btn{width:100%;height:50px;border-radius:16px;background:var(--cream);color:#14302C;
     font-size:14px;font-weight:700;margin-top:2px}
-  .setting-note{font-size:11px;line-height:1.7;color:var(--cream-3);margin-top:12px}
 
   .editor-panel{position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;
     background:linear-gradient(180deg,#0A2123,#123832 58%,#1C483C);
@@ -202,7 +201,7 @@
     <div class="flow">
       <article class="entry fade" style="animation-delay:.1s">
         <p class="time">14:20</p>
-        <div class="mood"><b>很好</b><i>LEVEL 05 / 晴</i></div>
+        <div class="mood"><b>很好</b><i>LEVEL 05 / WELL</i></div>
         <p class="note">午后的阳光落在书桌上，把拖了很久的那章看完了。心里像被轻轻熨平了一样。</p>
         <figure class="photo">
           <span class="art"><img src="./assets/river-desk.jpg" alt="午后的书桌与摊开的书" loading="lazy"
@@ -214,14 +213,14 @@
 
       <article class="entry fade" style="animation-delay:.22s">
         <p class="time">09:05</p>
-        <div class="mood"><b>一般</b><i>LEVEL 03 / 阴</i></div>
+        <div class="mood"><b>一般</b><i>LEVEL 03 / FAIR</i></div>
         <p class="note">起得有点晚，咖啡没来得及喝完就出门了。算不上糟，只是有点赶。</p>
         <p class="tags"><span>通勤</span><span>没睡够</span></p>
       </article>
 
       <article class="entry fade" style="animation-delay:.34s">
         <p class="time">昨天 · 22:41</p>
-        <div class="mood"><b>不错</b><i>LEVEL 04 / 夜</i></div>
+        <div class="mood"><b>不错</b><i>LEVEL 04 / GOOD</i></div>
         <p class="note">和朋友吃了顿很久没吃的面，聊到路灯都亮起来。</p>
         <p class="tags"><span>见朋友</span><span>吃饭</span></p>
       </article>
@@ -302,9 +301,7 @@
       <div>
         <p class="kicker">PREFERENCES</p>
         <h1>设置</h1>
-        <p class="sub">本地加密 · 仅这台设备</p>
       </div>
-      <span class="streak">LOCAL ONLY</span>
     </header>
     <div class="setting-group">
       <div class="setting-line"><span>界面主题</span>
@@ -319,7 +316,6 @@
       <div class="setting-line"><span>关于心情日记</span><b>v1.0</b></div>
     </div>
     <button class="export-btn" type="button">导出一次加密备份</button>
-    <p class="setting-note">日记内容使用密码加密后保存在本机，不会上传。</p>
   </div>
 
   <div class="editor-panel">
@@ -329,7 +325,7 @@
       <button type="button" class="save" data-save>保存</button>
     </div>
     <div class="editor-body">
-      <p class="field-label">01 · 此刻心情</p>
+      <p class="field-label">此刻心情</p>
       <div class="mood-row2">
         <button class="mood-btn" type="button"><span class="e">😖</span>很糟</button>
         <button class="mood-btn" type="button"><span class="e">😕</span>不好</button>
@@ -337,7 +333,7 @@
         <button class="mood-btn" type="button"><span class="e">🙂</span>不错</button>
         <button class="mood-btn on" type="button"><span class="e">😄</span>很好</button>
       </div>
-      <p class="field-label">02 · 做了什么</p>
+      <p class="field-label">做了什么</p>
       <div class="chip-row">
         <button class="chip2 on" type="button">📖 看书</button>
         <button class="chip2" type="button">🏃 运动</button>
@@ -345,9 +341,9 @@
         <button class="chip2" type="button">😴 睡得好</button>
         <button class="chip2" type="button">🍳 做饭</button>
       </div>
-      <p class="field-label">03 · 想写点什么</p>
+      <p class="field-label">想写点什么</p>
       <textarea class="note2" placeholder="可以留空"></textarea>
-      <p class="field-label" style="margin-top:20px">04 · 照片</p>
+      <p class="field-label" style="margin-top:20px">照片</p>
       <button class="photo-add2" type="button" aria-label="添加照片">＋</button>
     </div>
   </div>
@@ -368,7 +364,7 @@
   <ul>
     <li>没有卡片和列表容器：整屏是一条随时间向下流动的情绪色带，背景渐变会缓慢移动。</li>
     <li>每条记录是河流上的一个停靠点，靠左侧光点与竖线串起时间。</li>
-    <li>情绪用大号衬线字 + 等级/天气标注表达，照片像漂在水面上的一个小切片。</li>
+    <li>情绪用大号圆体字 + 等级/情绪标注表达，照片像漂在水面上的一个小切片。</li>
     <li>底部导航改为悬浮玻璃胶囊，不再占据整条底边。</li>
     <li>这一版已包含今日、日历、统计、设置和编辑页：点底部 tab 切换，点中间「＋」打开编辑页。</li>
   </ul>

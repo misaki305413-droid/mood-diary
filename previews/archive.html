@@ -42,15 +42,10 @@
   .hero{position:relative;display:flex;align-items:flex-end;gap:10px;padding-bottom:10px}
   h1{display:flex;align-items:baseline;gap:8px;margin:0;line-height:.8}
   h1 .cn{font-family:var(--cn);font-weight:500;font-size:62px;letter-spacing:-.01em}
-  h1 .num{font-family:var(--display);font-weight:500;font-size:96px;letter-spacing:.01em;color:transparent;
-    -webkit-text-stroke:1.3px var(--ink);line-height:.75}
   .hero .side{margin-left:auto;text-align:right;font-family:var(--round);font-size:9px;letter-spacing:.04em;
     color:var(--muted);line-height:1.8;padding-bottom:6px}
   .hero .side b{display:block;font-family:var(--display);font-size:21px;letter-spacing:.06em;color:var(--ink);font-weight:500}
 
-  .stamp-wrap{text-align:right;margin:12px 0 4px}
-  .stamp{display:inline-block;border:1.5px solid var(--red);color:var(--red);border-radius:4px;
-    font-family:var(--round);font-size:9px;letter-spacing:.04em;padding:4px 7px;transform:rotate(-4deg);opacity:.88}
 
   .meta-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border-top:2px solid var(--ink);
     border-bottom:1px solid var(--ink)}
@@ -114,6 +109,7 @@
   .arc-day{margin-top:18px;border-top:2px solid var(--ink);padding-top:10px}
   .arc-day h3{font-family:var(--round);font-size:13px;font-weight:500;margin:0 0 8px}
   .arc-day .row{display:flex;gap:9px;padding:8px 0;border-bottom:1px solid rgba(17,16,14,.2)}
+  .arc-day .row > .swatch{margin-top:4px;flex:none}
   .arc-day .row:last-child{border-bottom:0}
   .arc-day .row b{font-size:13px;font-weight:500}
   .arc-day .row p{font-size:12px;line-height:1.6;color:var(--muted);margin:2px 0 0}
@@ -142,14 +138,12 @@
   .arc-group{border-top:2px solid var(--ink);margin-bottom:16px}
   .arc-line{display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:11px 2px;border-bottom:1px solid rgba(17,16,14,.25);font-size:13px}
-  .arc-line .n{font-family:var(--round);font-size:9px;color:var(--muted);margin-right:8px}
   .arc-line b{font-size:12px;font-weight:500}
   .arc-switch{display:flex;border:1px solid rgba(17,16,14,.35);border-radius:8px;overflow:hidden}
   .arc-switch button{padding:6px 10px;font-size:10px;color:var(--muted)}
   .arc-switch button.on{background:var(--ink);color:var(--paper)}
   .arc-export{width:100%;height:46px;background:var(--ink);color:var(--paper);border-radius:9px;
     font-family:var(--round);font-size:13px;margin-top:4px}
-  .arc-note{font-size:10.5px;line-height:1.7;color:var(--muted);margin-top:10px}
 
   .arc-editor{position:absolute;inset:0;z-index:60;background:var(--paper);display:flex;flex-direction:column;
     transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
@@ -160,7 +154,7 @@
   .arc-editor-head .save{font-weight:600}
   .arc-editor-body{flex:1;overflow-y:auto;padding:16px 18px calc(30px + env(safe-area-inset-bottom))}
   .arc-field{margin-bottom:20px}
-  .arc-field .lbl{font-size:9px;letter-spacing:.1em;color:var(--muted);margin:0 0 8px}
+  .arc-field .lbl{font-size:10.5px;letter-spacing:.08em;color:var(--muted);margin:0 0 8px}
   .arc-moods{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
   .arc-mood{padding:9px 2px;border:1px solid rgba(17,16,14,.25);border-radius:8px;text-align:center;
     font-size:9.5px;color:var(--muted)}
@@ -217,13 +211,12 @@
 
   <div class="screen is-active" data-screen="today">
     <header class="fade">
-      <p class="meta-line">WED · 02 DEC 2026 · 阴转晴 · 18°C</p>
+      <p class="meta-line">WED · 02 DEC 2026</p>
       <div class="hero">
-        <h1><span class="cn">今天</span><span class="num">02</span></h1>
+        <h1><span class="cn">今天</span></h1>
         <div class="side"><b>12</b>连续<br>记录天数</div>
       </div>
 
-      <div class="stamp-wrap"><span class="stamp">ENCRYPTED / 仅本机可见</span></div>
 
       <div class="meta-grid">
         <div><b>NO.0128</b><span>档案编号</span></div>
@@ -282,14 +275,14 @@
     </section>
 
     <div class="barcode fade" style="animation-delay:.34s"></div>
-    <div class="barcode-label fade" style="animation-delay:.34s"><span>026-1202-MOOD</span><span>LOCAL ONLY · NO.000128</span></div>
+    <div class="barcode-label fade" style="animation-delay:.34s"><span>026-1202-MOOD</span><span>NO.000128</span></div>
   </div>
 
   <div class="screen" data-screen="calendar">
     <header class="fade">
       <p class="meta-line">DEC · 2026 · MOOD MAP</p>
       <div class="hero">
-        <h1><span class="cn">日历</span><span class="num">12</span></h1>
+        <h1><span class="cn">日历</span></h1>
         <div class="side"><b>18</b>本月记录<br>覆盖 76%</div>
       </div>
     </header>
@@ -302,8 +295,8 @@
     <div class="arc-grid"></div>
     <div class="arc-day">
       <h3>12 月 2 日 · 周三</h3>
-      <div class="row"><span>😄</span><div><b>很好 · 14:20</b><p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p></div></div>
-      <div class="row"><span>😐</span><div><b>一般 · 09:05</b><p>起得有点晚，咖啡没来得及喝完就出门了。</p></div></div>
+      <div class="row"><i class="swatch" style="background:#E3B96B"></i><div><b>很好 · 14:20</b><p>午后的阳光落在书桌上，把拖了很久的那章看完了。</p></div></div>
+      <div class="row"><i class="swatch" style="background:#93A79F"></i><div><b>一般 · 09:05</b><p>起得有点晚，咖啡没来得及喝完就出门了。</p></div></div>
     </div>
   </div>
 
@@ -311,7 +304,7 @@
     <header class="fade">
       <p class="meta-line">MOOD ANALYTICS · 30 DAYS</p>
       <div class="hero">
-        <h1><span class="cn">统计</span><span class="num">30</span></h1>
+        <h1><span class="cn">统计</span></h1>
         <div class="side"><b>46</b>记录条数<br>平均 3.8</div>
       </div>
     </header>
@@ -344,26 +337,25 @@
 
   <div class="screen" data-screen="settings">
     <header class="fade">
-      <p class="meta-line">PREFERENCES · LOCAL ONLY</p>
+      <p class="meta-line">PREFERENCES</p>
       <div class="hero">
-        <h1><span class="cn">设置</span><span class="num">06</span></h1>
-        <div class="side"><b>v1.0</b>本地加密<br>仅本机</div>
+        <h1><span class="cn">设置</span></h1>
+        <div class="side"><b>v1.0</b></div>
       </div>
     </header>
     <div class="arc-group">
-      <div class="arc-line"><span><span class="n">01</span>界面主题</span>
+      <div class="arc-line"><span>界面主题</span>
         <div class="arc-switch"><button type="button">河流</button><button type="button" class="on">档案</button></div>
       </div>
-      <div class="arc-line"><span><span class="n">02</span>外观</span><b>跟随系统</b></div>
-      <div class="arc-line"><span><span class="n">03</span>自动锁定</span><b>5 分钟</b></div>
-      <div class="arc-line"><span><span class="n">04</span>每周起始</span><b>周一</b></div>
+      <div class="arc-line"><span>外观</span><b>跟随系统</b></div>
+      <div class="arc-line"><span>自动锁定</span><b>5 分钟</b></div>
+      <div class="arc-line"><span>每周起始</span><b>周一</b></div>
     </div>
     <div class="arc-group">
-      <div class="arc-line"><span><span class="n">05</span>导出备份</span><b>上次 3 天前</b></div>
-      <div class="arc-line"><span><span class="n">06</span>关于心情日记</span><b>v1.0</b></div>
+      <div class="arc-line"><span>导出备份</span><b>上次 3 天前</b></div>
+      <div class="arc-line"><span>关于心情日记</span><b>v1.0</b></div>
     </div>
     <button class="arc-export" type="button">导出一次加密备份</button>
-    <p class="arc-note">日记内容使用密码加密后保存在本机，不会上传。</p>
   </div>
 
   <div class="arc-editor">
@@ -374,7 +366,7 @@
     </div>
     <div class="arc-editor-body">
       <div class="arc-field">
-        <p class="lbl">01 · 此刻心情</p>
+        <p class="lbl">此刻心情</p>
         <div class="arc-moods">
           <button class="arc-mood" type="button"><span class="e">😖</span>很糟</button>
           <button class="arc-mood" type="button"><span class="e">😕</span>不好</button>
@@ -384,7 +376,7 @@
         </div>
       </div>
       <div class="arc-field">
-        <p class="lbl">02 · 做了什么</p>
+        <p class="lbl">做了什么</p>
         <div class="arc-chips">
           <button class="arc-chip on" type="button">📖 看书</button>
           <button class="arc-chip" type="button">🏃 运动</button>
@@ -394,11 +386,11 @@
         </div>
       </div>
       <div class="arc-field">
-        <p class="lbl">03 · 想写点什么</p>
+        <p class="lbl">想写点什么</p>
         <textarea class="arc-textarea" placeholder="可以留空"></textarea>
       </div>
       <div class="arc-field">
-        <p class="lbl">04 · 照片</p>
+        <p class="lbl">照片</p>
         <button class="arc-photo" type="button" aria-label="添加照片">＋</button>
       </div>
     </div>
@@ -418,8 +410,8 @@
 <div class="notes">
   <h2>3 · 情绪档案</h2>
   <ul>
-    <li>黑白档案志风格：巨型标题、编号、横线格、印章与条形码，像一份私人档案而非可爱日记。</li>
-    <li>不用 emoji：情绪由大号字重、等级代码和色块索引表达，正文改用衬线体。</li>
+    <li>黑白档案志风格：巨型标题、编号、横线格、照片与条形码，像一份私人档案而非可爱日记。</li>
+    <li>记录正文不用 emoji：情绪由大号字重、等级代码和色块索引表达，正文改用衬线体。</li>
     <li>布局打破卡片：记录是编号条目，靠硬分割线与留白区分。</li>
     <li>底部是档案索引栏，记录键做成黑色方块，和整体排版语言一致。</li>
     <li>这一版已包含今日、日历、统计、设置和编辑页：点底部 tab 切换，点中间「＋」打开编辑页。</li>
