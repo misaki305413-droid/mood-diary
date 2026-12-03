@@ -46,10 +46,6 @@
     color:var(--muted);line-height:1.8;padding-bottom:6px}
   .hero .side b{display:block;font-family:var(--display);font-size:21px;letter-spacing:.06em;color:var(--ink);font-weight:500}
 
-  .stamp-wrap{text-align:right;margin:12px 0 4px}
-  .stamp{display:inline-block;border:1.5px solid var(--red);color:var(--red);border-radius:4px;
-    font-family:var(--round);font-size:9px;letter-spacing:.04em;padding:4px 7px;transform:rotate(-4deg);opacity:.88}
-
   .meta-grid{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border-top:2px solid var(--ink);
     border-bottom:1px solid var(--ink)}
   .meta-grid div{padding:9px 6px 8px;border-right:1px solid rgba(17,16,14,.25)}
@@ -146,7 +142,6 @@
   .arc-switch button.on{background:var(--ink);color:var(--paper)}
   .arc-export{width:100%;height:46px;background:var(--ink);color:var(--paper);border-radius:9px;
     font-family:var(--round);font-size:13px;margin-top:4px}
-  .arc-note{font-size:10.5px;line-height:1.7;color:var(--muted);margin-top:10px}
 
   .arc-editor{position:absolute;inset:0;z-index:60;background:var(--paper);display:flex;flex-direction:column;
     transform:translateY(100%);transition:transform .28s cubic-bezier(.32,.72,0,1)}
@@ -220,8 +215,6 @@
         <div class="side"><b>12</b>连续<br>记录天数</div>
       </div>
 
-      <div class="stamp-wrap"><span class="stamp">ENCRYPTED / 仅本机可见</span></div>
-
       <div class="meta-grid">
         <div><b>NO.0128</b><span>档案编号</span></div>
         <div><b>02</b><span>今日条目</span></div>
@@ -279,7 +272,7 @@
     </section>
 
     <div class="barcode fade" style="animation-delay:.34s"></div>
-    <div class="barcode-label fade" style="animation-delay:.34s"><span>026-1202-MOOD</span><span>LOCAL ONLY · NO.000128</span></div>
+    <div class="barcode-label fade" style="animation-delay:.34s"><span>026-1202-MOOD</span><span>NO.000128</span></div>
   </div>
 
   <div class="screen" data-screen="calendar">
@@ -341,10 +334,10 @@
 
   <div class="screen" data-screen="settings">
     <header class="fade">
-      <p class="meta-line">PREFERENCES · LOCAL ONLY</p>
+      <p class="meta-line">PREFERENCES</p>
       <div class="hero">
         <h1><span class="cn">设置</span></h1>
-        <div class="side"><b>v1.0</b>本地加密<br>仅本机</div>
+        <div class="side"><b>v1.0</b></div>
       </div>
     </header>
     <div class="arc-group">
@@ -360,7 +353,6 @@
       <div class="arc-line"><span>关于心情日记</span><b>v1.0</b></div>
     </div>
     <button class="arc-export" type="button">导出一次加密备份</button>
-    <p class="arc-note">日记内容使用密码加密后保存在本机，不会上传。</p>
   </div>
 
   <div class="arc-editor">
@@ -415,7 +407,7 @@
 <div class="notes">
   <h2>3 · 情绪档案</h2>
   <ul>
-    <li>黑白档案志风格：巨型标题、编号、横线格、印章与条形码，像一份私人档案而非可爱日记。</li>
+    <li>黑白档案志风格：巨型标题、编号、横线格、照片与条形码，像一份私人档案而非可爱日记。</li>
     <li>不用 emoji：情绪由大号字重、等级代码和色块索引表达，正文改用衬线体。</li>
     <li>布局打破卡片：记录是编号条目，靠硬分割线与留白区分。</li>
     <li>底部是档案索引栏，记录键做成黑色方块，和整体排版语言一致。</li>
